@@ -405,13 +405,11 @@
           <label for="projectNoteInput" class="block text-xs font-semibold text-emerald-100/90 mb-1.5">Catatan Proyek</label>
           <input id="projectNoteInput" type="text" placeholder="Lokasi, tanggal rencana syuting, atau kebutuhan produksi..." class="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-xs font-normal text-white bg-black/45 placeholder-zinc-400 focus:outline-none focus:border-emerald-400" />
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <button id="generateWaBtn" type="button" class="px-6 py-3 rounded-full bg-[#38B663] text-zinc-950 text-xs font-bold tracking-tight hover:bg-[#46C973] transition-colors shadow-md">
-            Hubungi via WhatsApp →
+        <div class="pt-2 flex items-center justify-start">
+          <button id="generateWaBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#38B663] text-zinc-950 text-xs font-bold tracking-tight hover:bg-[#46C973] hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg flex items-center justify-center gap-2">
+            <span>Let's Collaborate →</span>
           </button>
-          <span id="waPreviewStatus" class="text-xs font-semibold text-emerald-300 hidden">Format pesan siap!</span>
         </div>
-        <div id="waMessagePreviewBox" class="mt-4 p-3.5 rounded-xl bg-black/60 border border-white/15 text-xs text-zinc-200 hidden"></div>
       </div>
     </div>
   </section>
@@ -903,7 +901,7 @@
         });
       });
 
-      // Generator pesan WhatsApp kerja sama & Direct Redirection
+      // Direct WhatsApp Collaboration Launcher
       document.getElementById("generateWaBtn").addEventListener("click", () => {
         const clientType = document.getElementById("clientTypeSelect").value;
         const category = document.getElementById("categorySelect").value;
@@ -911,28 +909,7 @@
         const msg = `Halo Mas Alfin, saya tertarik berkolaborasi sebagai *${clientType}* untuk kategori *${category}*. Detail: ${note}`;
         const waUrl = `https://wa.me/6287863716539?text=${encodeURIComponent(msg)}`;
 
-        // Otomatis buka WhatsApp di tab baru
         window.open(waUrl, "_blank");
-
-        // Tampilkan konfirmasi pesan & link cadangan
-        const box = document.getElementById("waMessagePreviewBox");
-        box.innerHTML = `
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Pesan Terhubung ke WhatsApp
-            </span>
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-emerald-400 hover:underline">
-              wa.me/6287863716539
-            </a>
-          </div>
-          <p class="text-xs italic text-zinc-200 bg-white/5 p-3 rounded-xl border border-white/10 leading-relaxed mb-3">
-            "${msg}"
-          </p>
-          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366] text-black text-xs font-bold hover:bg-[#20bd5a] transition-all shadow-md">
-            <span>Buka WhatsApp Sekarang ↗</span>
-          </a>
-        `;
-        box.classList.remove("hidden");
       });
     });
   </script>

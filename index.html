@@ -279,16 +279,25 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 2. FULL-WIDTH COLOR PORTRAIT BANNER                                   -->
+    <!-- 2. FULL-WIDTH COLOR DIPTYCH BANNER (2-Panel Swiss Connected Grid)     -->
     <!-- ===================================================================== -->
-    <section class="w-full overflow-hidden bg-ink">
-      <div class="relative aspect-[16/10] sm:aspect-[16/8.2] lg:aspect-[16/7.4] w-full overflow-hidden">
-        <img src="assets/images/alfin-hero.jpg"
-             alt="Alfin Raditya — Film Director, Cinematographer & Senior Colorist"
-             loading="eager"
-             fetchpriority="high"
-             decoding="async"
-             class="h-full w-full object-cover object-[50%_24%]" />
+    <section class="w-full overflow-hidden bg-ink hairline-t">
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="relative aspect-[16/10] sm:aspect-[16/10.5] w-full overflow-hidden">
+          <img src="assets/images/alfin-hero-1.jpg"
+               alt="Alfin Raditya mengoperasikan kamera sinema di lokasi produksi"
+               loading="eager"
+               fetchpriority="high"
+               decoding="async"
+               class="h-full w-full object-cover object-center" />
+        </div>
+        <div class="relative aspect-[16/10] sm:aspect-[16/10.5] w-full overflow-hidden border-t-[1.5px] md:border-t-0 md:border-l-[1.5px] border-rule">
+          <img src="assets/images/alfin-hero-2.jpg"
+               alt="Pengambilan gambar dengan kamera sinema dan gimbal oleh Alfin Raditya"
+               loading="eager"
+               decoding="async"
+               class="h-full w-full object-cover object-center" />
+        </div>
       </div>
     </section>
 

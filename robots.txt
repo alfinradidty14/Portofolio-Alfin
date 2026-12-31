@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alfin.aphistudio.my.id/sitemap.xml

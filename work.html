@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work — Alfin Raditya</title>
+  <meta name="description" content="Arsip penuh karya Film Director, Cinematographer (DOP), dan Senior Colorist Alfin Raditya: Yearbook Films, Documentary, Music Video, dan School Profile." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161616'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,sans-serif' font-weight='700' font-size='26' fill='%23F5F4F0'%3EAR%3C/text%3E%3C/svg%3E" />
+
+  <link rel="canonical" href="https://alfin.aphistudio.my.id/work.html" />
+
+  <!-- OpenGraph -->
+  <meta property="og:site_name" content="Alfin Raditya" />
+  <meta property="og:title" content="Work — Alfin Raditya" />
+  <meta property="og:description" content="Arsip karya penyutradaraan, sinematografi (DOP), dan color grading Alfin Raditya." />
+  <meta property="og:url" content="https://alfin.aphistudio.my.id/work.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://alfin.aphistudio.my.id/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Work — Alfin Raditya" />
+  <meta name="twitter:description" content="Arsip karya penyutradaraan, sinematografi (DOP), dan color grading Alfin Raditya." />
+  <meta name="twitter:image" content="https://alfin.aphistudio.my.id/assets/og-cover.jpg" />
+
+  <!-- Typography: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F5F4F0',
+            ink: '#171717',
+            muted: '#575652',
+            faint: '#7E7C76',
+            rule: '#262624',
+            ruleSoft: '#C9C7C0',
+            cinema: '#111111'
+          },
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --pad-desktop: 48px;
+      --pad-mobile: 20px;
+    }
+
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: #F5F4F0;
+      color: #171717;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .site-container {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--pad-mobile);
+    }
+    @media (min-width: 768px) {
+      .site-container {
+        padding-inline: var(--pad-desktop);
+      }
+    }
+
+    .text-page-title {
+      font-size: clamp(2.5rem, 6vw, 5.2rem);
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+    }
+    .text-contact-heading {
+      font-size: clamp(2rem, 1.3rem + 2.8vw, 3.75rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+    }
+
+    .hairline-t { border-top: 1.5px solid #262624; }
+    .hairline-b { border-bottom: 1.5px solid #262624; }
+
+    .link-sweep {
+      position: relative;
+      display: inline-block;
+    }
+    .link-sweep::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.2em;
+      height: 1.5px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform 0.24s var(--ease-cinema);
+    }
+    .link-sweep:hover::after,
+    .link-sweep:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Connected Swiss Grid (0px Sharp Corners, Zero Double Borders) */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      border-top: 1.5px solid #262624;
+      border-left: 1.5px solid #262624;
+    }
+    @media (min-width: 640px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      border-right: 1.5px solid #262624;
+      border-bottom: 1.5px solid #262624;
+      background-color: #F5F4F0;
+    }
+    .project-card .card-body {
+      transition: background-color 220ms var(--ease-cinema), color 220ms var(--ease-cinema);
+    }
+    .project-card:hover .card-body,
+    .project-card:focus-visible .card-body,
+    .project-card.is-previewing .card-body {
+      background-color: #171717;
+      color: #F5F4F0;
+    }
+    .project-card:hover .card-meta-muted,
+    .project-card:focus-visible .card-meta-muted,
+    .project-card.is-previewing .card-meta-muted {
+      color: #B8B6AE;
+    }
+    .project-card .poster-media {
+      transform: scale(1.01);
+      transition: transform 560ms var(--ease-cinema);
+    }
+    .project-card .hover-video-el {
+      opacity: 0;
+      transition: opacity 360ms var(--ease-cinema);
+    }
+    .project-card:hover .poster-media,
+    .project-card:focus-visible .poster-media,
+    .project-card.is-previewing .poster-media {
+      transform: scale(1.04);
+    }
+    .project-card:hover .hover-video-el,
+    .project-card:focus-visible .hover-video-el,
+    .project-card.is-previewing .hover-video-el {
+      opacity: 1;
+    }
+
+    .modal-cinema {
+      background: #141414;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (orientation: landscape) and (max-height: 540px) {
+      .modal-player-box {
+        max-height: calc(92svh - 60px);
+      }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F5F4F0; }
+    ::-webkit-scrollbar-thumb { background: #B8B6AE; border-radius: 999px; }
+  </style>
+</head>
+<body class="flex min-h-screen flex-col bg-paper text-ink selection:bg-ink selection:text-paper">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER                                                                -->
+  <!-- ===================================================================== -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-transparent transition-colors duration-200">
+    <div class="site-container flex items-center justify-between gap-3 py-4 sm:py-5">
+      <a href="index.html" class="text-sm font-bold tracking-[-0.03em] text-ink">
+        AR.
+      </a>
+
+      <nav aria-label="Navigasi utama" class="flex items-center gap-1.5 sm:gap-2">
+        <a href="index.html#about" class="hidden min-[360px]:inline-flex min-h-[34px] items-center rounded-full border border-rule px-3 sm:px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper">
+          About
+        </a>
+        <a href="work.html" aria-current="page" class="inline-flex min-h-[34px] items-center rounded-full bg-ink px-3 sm:px-3.5 py-1.5 text-xs font-medium text-paper">
+          Work
+        </a>
+        <button type="button" data-open-collab
+                class="inline-flex min-h-[34px] items-center rounded-full border border-rule px-3.5 sm:px-4 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper cursor-pointer whitespace-nowrap">
+          Contact
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- ===================================================================== -->
+    <!-- ARCHIVE HEADER + CONNECTED CATEGORY FILTER                            -->
+    <!-- ===================================================================== -->
+    <section class="hairline-b py-10 sm:py-16">
+      <div class="site-container">
+        <div class="flex flex-col gap-6">
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-ink">(All Projects)</p>
+            <h1 class="mt-2 font-display text-page-title font-semibold text-ink">
+              Work Archive
+            </h1>
+          </div>
+
+          <nav aria-label="Filter kategori karya" class="-mx-5 px-5 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar">
+            <ul id="categoryNavList" class="inline-flex flex-nowrap items-center border-t-[1.5px] border-l-[1.5px] border-rule">
+              <!-- Rendered dynamically -->
+            </ul>
+          </nav>
+        </div>
+
+        <div id="workGrid" class="portfolio-grid mt-10">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CONNECTED CONTACT ROW                                                 -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="hairline-b">
+      <div class="site-container">
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="py-12 sm:py-16 md:col-span-6 md:pr-10">
+            <p class="text-xs sm:text-sm font-semibold text-ink">(Contact)</p>
+            <h2 class="mt-3 font-display text-contact-heading font-semibold text-ink">
+              <button type="button" data-open-collab class="text-left transition-opacity hover:opacity-70 cursor-pointer">
+                Let&rsquo;s Talk &rarr;
+              </button>
+            </h2>
+          </div>
+
+          <div class="border-t-[1.5px] border-rule py-8 sm:py-16 md:col-span-3 md:border-t-0 md:border-l-[1.5px] md:pl-8 lg:pl-10">
+            <h3 class="text-xs sm:text-sm font-semibold text-ink">Direct</h3>
+            <div class="mt-3 space-y-2 text-sm text-muted">
+              <p>
+                <a href="mailto:alfinradidty@gmail.com" class="link-sweep text-ink font-medium hover:opacity-70">
+                  alfinradidty@gmail.com
+                </a>
+              </p>
+              <p>
+                <a href="https://wa.me/6287863716539?text=Halo%20Alfin%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi%20mengenai%20proyek%20video."
+                   target="_blank" rel="noopener noreferrer"
+                   class="link-sweep text-ink font-medium hover:opacity-70">
+                  WhatsApp Direct &nearr;
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t-[1.5px] border-rule py-8 sm:py-16 md:col-span-3 md:border-t-0 md:border-l-[1.5px] md:pl-8 lg:pl-10">
+            <h3 class="text-xs sm:text-sm font-semibold text-ink">Location</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Surabaya, Indonesia.<br />
+              Available Nationwide.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="site-container flex flex-wrap items-center justify-between gap-4 py-6 text-xs text-muted">
+      <p>&copy; 2026 Alfin Raditya.</p>
+      <a href="index.html" class="link-sweep text-ink font-medium">&larr; Kembali ke Beranda</a>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- NEUTRAL DARK CINEMA MODAL                                             -->
+  <!-- ===================================================================== -->
+  <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/88 p-3 sm:p-8 backdrop-blur-md">
+    <div class="modal-cinema relative w-full max-w-6xl max-h-[92svh] overflow-y-auto text-paper">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-white/10 bg-[#141414]/95 px-4 sm:px-6 py-3.5 backdrop-blur-md">
+        <span id="modalCategoryPill" class="whitespace-nowrap shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-paper">
+          Category
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+             class="hidden whitespace-nowrap shrink-0 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-white/75 transition-colors hover:border-white/40 hover:text-white">
+            <span class="hidden sm:inline">Buka di </span>YouTube &nearr;
+          </a>
+          <button id="closeProjectModal" type="button" aria-label="Tutup modal"
+                  class="shrink-0 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/75 transition-colors hover:border-white/40 hover:text-white cursor-pointer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,332px)_minmax(0,1fr)]">
+        <div class="order-2 lg:order-1 flex flex-col justify-between border-t lg:border-t-0 lg:border-r border-white/10 p-6 sm:p-7">
+          <div>
+            <header>
+              <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-semibold leading-tight text-white">
+                Project Title
+              </h3>
+              <p id="modalSubtitle" class="mt-1 text-sm text-white/65">
+                Project Subtitle
+              </p>
+            </header>
+
+            <dl class="mt-5 space-y-3 text-sm">
+              <div>
+                <dt class="font-semibold text-white">Client / Project</dt>
+                <dd id="modalClient" class="text-white/70">Client Name</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-white">Role</dt>
+                <dd id="modalRole" class="text-white/70">Director, DOP &amp; Colorist</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-white">Color Suite</dt>
+                <dd id="modalColorist" class="text-white/70">DaVinci Resolve Studio</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="prevProjectBtn" aria-label="Proyek sebelumnya"
+                      class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/75 hover:border-white/40 hover:text-white transition-colors cursor-pointer">
+                &larr;
+              </button>
+              <button type="button" id="nextProjectBtn" aria-label="Proyek berikutnya"
+                      class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/75 hover:border-white/40 hover:text-white transition-colors cursor-pointer">
+                &rarr;
+              </button>
+            </div>
+
+            <a id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer"
+               class="link-sweep whitespace-nowrap text-xs sm:text-sm font-medium text-white">
+              Diskusi Proyek Serupa &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="modal-player-box order-1 lg:order-2 relative aspect-video w-full self-center bg-black flex items-center justify-center overflow-hidden">
+          <iframe id="modalEmbedIframe"
+                  class="hidden h-full w-full border-0"
+                  src=""
+                  title="Pemutar Video Alfin Raditya"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowfullscreen></iframe>
+
+          <video id="modalDirectVideo"
+                 class="hidden h-full w-full object-cover"
+                 controls
+                 playsinline
+                 loop></video>
+
+          <a id="modalLocalFallback"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="hidden group relative h-full w-full items-center justify-center overflow-hidden bg-black">
+            <img id="modalFallbackPoster" src="" alt="" class="absolute inset-0 h-full w-full object-cover opacity-75 transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20"></div>
+            <div class="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
+              <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink transition-transform duration-300 group-hover:scale-110">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>
+                </svg>
+              </span>
+              <span class="text-sm font-semibold text-white">
+                Putar di YouTube &nearr;
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MONOCHROME QUICK-BRIEF MODAL                                          -->
+  <!-- ===================================================================== -->
+  <div id="collabModal" role="dialog" aria-modal="true" aria-labelledby="collabModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md max-h-[92svh] overflow-y-auto border-[1.5px] border-rule bg-paper p-6 sm:p-8 text-ink shadow-2xl">
+      <div class="flex items-center justify-between pb-4 hairline-b">
+        <h3 id="collabModalTitle" class="font-display text-xl font-semibold text-ink">Let&rsquo;s Talk</h3>
+        <button type="button" id="closeCollabBtn" aria-label="Tutup form"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="waBriefForm" class="mt-5 space-y-4">
+        <div>
+          <label for="waName" class="block text-xs font-medium text-muted mb-1.5">Nama / Instansi</label>
+          <input type="text" id="waName" name="waName" required placeholder="Contoh: SMAN 1 Surabaya / Brand"
+                 class="w-full border border-ruleSoft bg-white px-3.5 py-2.5 text-sm text-ink placeholder-faint focus:border-ink focus:outline-none" />
+        </div>
+        <div>
+          <label for="waService" class="block text-xs font-medium text-muted mb-1.5">Kategori</label>
+          <select id="waService" name="waService"
+                  class="w-full border border-ruleSoft bg-white px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none">
+            <option value="Directing & Cinematography">Directing &amp; Cinematography</option>
+            <option value="Yearbook Films">Yearbook Films</option>
+            <option value="Documentary">Documentary</option>
+            <option value="Music Video">Music Video</option>
+            <option value="School Profile">School Profile</option>
+            <option value="Color Grading">Color Grading</option>
+          </select>
+        </div>
+        <div>
+          <label for="waNotes" class="block text-xs font-medium text-muted mb-1.5">Catatan Singkat</label>
+          <textarea id="waNotes" name="waNotes" rows="3" placeholder="Rencana jadwal atau konsep singkat..."
+                    class="w-full border border-ruleSoft bg-white px-3.5 py-2.5 text-sm text-ink placeholder-faint focus:border-ink focus:outline-none"></textarea>
+        </div>
+        <button type="submit"
+                class="w-full rounded-full bg-ink py-3 text-sm font-semibold text-paper transition-opacity hover:opacity-85 cursor-pointer">
+          Kirim via WhatsApp &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WORK_CATEGORIES = [
+      { slug: "all", label: "All" },
+      { slug: "yearbook-films", label: "Yearbook Films" },
+      { slug: "documentary", label: "Documentary" },
+      { slug: "music-video", label: "Music Video" },
+      { slug: "school-profile", label: "School Profile" }
+    ];
+
+    const ALL_PROJECTS = [
+      {
+        client: "SMAN 1 Jember",
+        title: "Yearbook Film — Elrich Creative",
+        category: "Yearbook Films",
+        categorySlug: "yearbook-films",
+        subtitle: "Yearbook Film • 2026",
+        thumb: "assets/thumbnails/sman1jember.jpg",
+        fallbackThumb: "https://img.youtube.com/vi/62YhwMfOldw/sddefault.jpg",
+        hoverVideo: "assets/videos/hover-sman1jember.mp4",
+        videoUrl: "https://youtu.be/62YhwMfOldw",
+        role: "Director, DOP & Colorist",
+        colorist: "DaVinci Resolve Studio (DWG)"
+      },
+      {
+        client: "Goresan Arti",
+        title: "Short Documentary Film",
+        category: "Documentary",
+        categorySlug: "documentary",
+        subtitle: "Documentary Film • 2025",
+        thumb: "https://img.youtube.com/vi/DTY7KpLvY2U/maxresdefault.jpg",
+        fallbackThumb: "https://img.youtube.com/vi/DTY7KpLvY2U/hqdefault.jpg",
+        hoverVideo: "assets/videos/hover-goresan-arti.mp4",
+        videoUrl: "https://youtu.be/DTY7KpLvY2U",
+        role: "Director, DOP & Colorist",
+        colorist: "DaVinci Resolve Studio (DWG)"
+      },
+      {
+        client: "SD Islam Al Azhar 35 Surabaya",
+        title: "Catatan Akhir Sekolah Creativisix 2026",
+        category: "Yearbook Films",
+        categorySlug: "yearbook-films",
+        subtitle: "Yearbook Film • 2026",
+        thumb: "https://img.youtube.com/vi/zWJxB6OdnUU/maxresdefault.jpg",
+        fallbackThumb: "https://img.youtube.com/vi/zWJxB6OdnUU/hqdefault.jpg",
+        hoverVideo: "assets/videos/hover-alazhar.mp4",
+        videoUrl: "https://youtu.be/zWJxB6OdnUU",
+        role: "Director, DOP & Colorist",
+        colorist: "DaVinci Resolve Studio (DWG)"
+      },
+      {
+        client: "Neroos Official",
+        title: "Ku Ingin Dia (Official Music Video)",
+        category: "Music Video",
+        categorySlug: "music-video",
+        subtitle: "Official Music Video",
+        thumb: "https://img.youtube.com/vi/UOPs07mO9qk/maxresdefault.jpg",
+        fallbackThumb: "https://img.youtube.com/vi/UOPs07mO9qk/hqdefault.jpg",
+        hoverVideo: "assets/videos/hover-neroos.mp4",
+        videoUrl: "https://youtu.be/UOPs07mO9qk",
+        role: "Director, DOP & Colorist",
+        colorist: "DaVinci Resolve Studio (DWG)"
+      },
+      {
+        client: "MAN 2 Ponorogo",
+        title: "Video Profil Ekspo Nasional Ke VII",
+        category: "School Profile",
+        categorySlug: "school-profile",
+        subtitle: "Video Profil • 2024",
+        thumb: "https://img.youtube.com/vi/_ug8Gj9SRcc/sddefault.jpg",
+        fallbackThumb: "https://img.youtube.com/vi/_ug8Gj9SRcc/hqdefault.jpg",
+        hoverVideo: "assets/videos/hover-man2.mp4",
+        videoUrl: "https://youtu.be/_ug8Gj9SRcc",
+        role: "Director, DOP & Colorist",
+        colorist: "DaVinci Resolve Studio (DWG)"
+      }
+    ];
+
+    const WHATSAPP_NUMBER = "6287863716539";
+    const IS_RESTRICTED_EMBED_ORIGIN =
+      window.location.protocol === "file:" ||
+      window.location.hostname === "127.0.0.1" ||
+      window.location.hostname === "[::1]";
+    const isTouchMode = () => window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
+    const validSlugs = new Set(WORK_CATEGORIES.map((c) => c.slug));
+    const requestedCat = new URLSearchParams(window.location.search).get("category") || "all";
+    let activeCategory = validSlugs.has(requestedCat) ? requestedCat : "all";
+    let visibleProjects = [];
+    let currentModalIdx = 0;
+    let activeTouchCardIndex = null;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function extractYouTubeId(url) {
+      const match = (url || "").trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return match && match[1] ? match[1] : "";
+    }
+
+    function stopAllCardPreviews() {
+      document.querySelectorAll(".project-card").forEach((card) => {
+        if (typeof card._stopPreview === "function") card._stopPreview();
+      });
+      activeTouchCardIndex = null;
+    }
+
+    window.addEventListener("scroll", () => {
+      const h = document.getElementById("siteHeader");
+      h.classList.toggle("border-rule", window.scrollY > 20);
+      h.classList.toggle("border-transparent", window.scrollY <= 20);
+    }, { passive: true });
+
+    function renderCategoryNav() {
+      const list = document.getElementById("categoryNavList");
+      if (!list) return;
+      list.innerHTML = WORK_CATEGORIES.map((cat) => {
+        const isActive = activeCategory === cat.slug;
+        return `
+          <li>
+            <button type="button" data-category="${cat.slug}" aria-current="${isActive ? 'page' : 'false'}"
+              class="category-btn whitespace-nowrap shrink-0 inline-flex min-h-[38px] items-center border-r-[1.5px] border-b-[1.5px] border-rule px-4 py-1.5 text-xs font-medium cursor-pointer transition-colors duration-200 ${
+                isActive
+                  ? 'bg-ink text-paper'
+                  : 'bg-paper text-ink hover:bg-ink hover:text-paper'
+              }">
+              ${escapeHtml(cat.label)}
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      list.querySelectorAll(".category-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopAllCardPreviews();
+          activeCategory = btn.dataset.category;
+          try {
+            const url = new URL(window.location.href);
+            if (activeCategory === "all") url.searchParams.delete("category");
+            else url.searchParams.set("category", activeCategory);
+            window.history.replaceState({}, "", url.toString());
+          } catch (_) {}
+          renderCategoryNav();
+          renderWorkGrid();
+        });
+      });
+    }
+
+    function renderWorkGrid() {
+      const grid = document.getElementById("workGrid");
+      if (!grid) return;
+
+      visibleProjects = activeCategory === "all"
+        ? ALL_PROJECTS
+        : ALL_PROJECTS.filter((p) => p.categorySlug === activeCategory);
+
+      if (!visibleProjects.length) {
+        grid.innerHTML = `
+          <div class="col-span-full border-r-[1.5px] border-b-[1.5px] border-rule py-16 text-center text-sm text-muted">
+            Belum ada karya yang ditampilkan di kategori ini.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = visibleProjects.map((item, idx) => {
+        const ytId = !item.hoverVideo ? extractYouTubeId(item.videoUrl) : "";
+        const safeClient = escapeHtml(item.client);
+        const safeTitle = escapeHtml(item.title);
+        const safeCategory = escapeHtml(item.category);
+        const safeThumb = escapeHtml(item.thumb);
+        const safeFallback = escapeHtml(item.fallbackThumb);
+        const num = String(idx + 1).padStart(2, "0");
+        return `
+        <article
+          tabindex="0"
+          role="button"
+          data-visible-idx="${idx}"
+          data-yt-id="${ytId}"
+          aria-label="${safeClient} — ${safeTitle}"
+          class="project-card group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink"
+        >
+          <div class="relative aspect-video w-full overflow-hidden bg-cinema border-b-[1.5px] border-rule">
+            <img
+              src="${safeThumb}"
+              onerror="this.onerror=null; this.src='${safeFallback}';"
+              alt="${safeTitle}"
+              loading="lazy"
+              decoding="async"
+              class="poster-media h-full w-full object-cover"
+            />
+            ${item.hoverVideo ? `<video
+              class="hover-video-el pointer-events-none absolute inset-0 h-full w-full object-cover"
+              src="${escapeHtml(item.hoverVideo)}"
+              muted loop playsinline preload="metadata"
+            ></video>` : (ytId && !IS_RESTRICTED_EMBED_ORIGIN ? `<div class="hover-yt-layer pointer-events-none absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-500 bg-black"></div>` : '')}
+          </div>
+
+          <div class="card-body flex-1 p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-medium card-meta-muted text-faint">
+              <span>${num}</span>
+              <span class="card-cat-label" data-default-label="${safeCategory}">${safeCategory}</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-sm sm:text-base font-semibold tracking-[-0.02em] truncate">${safeClient}</h3>
+              <p class="mt-0.5 text-xs sm:text-sm card-meta-muted text-muted truncate">${safeTitle}</p>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join("");
+
+      bindCardInteractions();
+    }
+
+    function bindCardInteractions() {
+      document.querySelectorAll(".project-card").forEach((card) => {
+        const video = card.querySelector(".hover-video-el");
+        const ytLayer = card.querySelector(".hover-yt-layer");
+        const catLabel = card.querySelector(".card-cat-label");
+        const ytId = card.dataset.ytId || "";
+        const idx = Number(card.dataset.visibleIdx);
+        let ytTimer = null;
+        let ytFadeTimer = null;
+        let isPointerInside = false;
+
+        const startPreview = (fromTouch = false) => {
+          card.classList.add("is-previewing");
+          if (fromTouch && catLabel) catLabel.textContent = "Tonton Penuh ↗";
+          if (video) {
+            video.play().catch(() => {});
+          } else if (ytLayer && ytId && !IS_RESTRICTED_EMBED_ORIGIN && !ytLayer.querySelector("iframe")) {
+            clearTimeout(ytTimer);
+            ytTimer = setTimeout(() => {
+              if (!card.classList.contains("is-previewing") || ytLayer.querySelector("iframe")) return;
+              const iframe = document.createElement("iframe");
+              iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${ytId}&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1`;
+              iframe.title = "Video Preview";
+              iframe.referrerPolicy = "strict-origin-when-cross-origin";
+              iframe.allow = "autoplay; encrypted-media";
+              iframe.style.cssText = "position:absolute;top:50%;left:50%;width:300%;height:300%;border:0;transform:translate(-50%,-50%) scale(0.40);pointer-events:none;";
+              iframe.addEventListener("load", () => {
+                clearTimeout(ytFadeTimer);
+                ytFadeTimer = setTimeout(() => {
+                  if (iframe.isConnected && card.classList.contains("is-previewing")) {
+                    ytLayer.classList.remove("opacity-0");
+                    ytLayer.classList.add("opacity-100");
+                  }
+                }, 400);
+              });
+              ytLayer.appendChild(iframe);
+            }, 180);
+          }
+        };
+
+        const stopPreview = () => {
+          card.classList.remove("is-previewing");
+          if (catLabel && catLabel.dataset.defaultLabel) catLabel.textContent = catLabel.dataset.defaultLabel;
+          isPointerInside = false;
+          clearTimeout(ytTimer);
+          clearTimeout(ytFadeTimer);
+          if (video) {
+            video.pause();
+            try { video.currentTime = 0; } catch (_) {}
+          }
+          if (ytLayer) {
+            ytLayer.classList.remove("opacity-100");
+            ytLayer.classList.add("opacity-0");
+            ytLayer.innerHTML = "";
+          }
+        };
+
+        card._stopPreview = stopPreview;
+
+        card.addEventListener("mouseenter", () => {
+          if (isTouchMode()) return;
+          isPointerInside = true;
+          startPreview();
+        });
+        card.addEventListener("mouseleave", () => {
+          if (isTouchMode()) return;
+          stopPreview();
+        });
+        card.addEventListener("focusin", () => {
+          if (isTouchMode()) return;
+          startPreview();
+        });
+        card.addEventListener("focusout", () => {
+          if (!isPointerInside) stopPreview();
+        });
+
+        card.addEventListener("click", (e) => {
+          const hasPreview = Boolean(video || (ytLayer && ytId && !IS_RESTRICTED_EMBED_ORIGIN));
+          if (isTouchMode() && hasPreview && activeTouchCardIndex !== idx) {
+            e.preventDefault();
+            e.stopPropagation();
+            stopAllCardPreviews();
+            activeTouchCardIndex = idx;
+            startPreview(true);
+            return;
+          }
+          stopAllCardPreviews();
+          openProjectModal(idx);
+        });
+
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            stopAllCardPreviews();
+            openProjectModal(idx);
+          }
+        });
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (activeTouchCardIndex !== null && !e.target.closest(".project-card")) {
+        stopAllCardPreviews();
+      }
+    });
+
+    function resolveEmbedSource(item) {
+      const url = (item.videoUrl || "").trim();
+      const ytId = extractYouTubeId(url);
+      if (ytId) {
+        if (IS_RESTRICTED_EMBED_ORIGIN) {
+          return { type: "local-youtube", watchUrl: `https://www.youtube.com/watch?v=${ytId}` };
+        }
+        return {
+          type: "iframe",
+          src: `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`,
+          watchUrl: `https://www.youtube.com/watch?v=${ytId}`
+        };
+      }
+      return { type: "video", src: item.hoverVideo, watchUrl: "" };
+    }
+
+    function openProjectModal(idx) {
+      const total = visibleProjects.length;
+      if (!total) return;
+      currentModalIdx = (idx + total) % total;
+      const item = visibleProjects[currentModalIdx];
+
+      document.getElementById("modalCategoryPill").textContent = item.category;
+      document.getElementById("modalTitle").textContent = item.client;
+      document.getElementById("modalSubtitle").textContent = `${item.title} — ${item.subtitle}`;
+      document.getElementById("modalClient").textContent = item.client;
+      document.getElementById("modalRole").textContent = item.role;
+      document.getElementById("modalColorist").textContent = item.colorist;
+
+      const prevBtn = document.getElementById("prevProjectBtn");
+      const nextBtn = document.getElementById("nextProjectBtn");
+      const singleItem = total <= 1;
+      prevBtn.disabled = singleItem;
+      nextBtn.disabled = singleItem;
+      prevBtn.classList.toggle("opacity-35", singleItem);
+      prevBtn.classList.toggle("pointer-events-none", singleItem);
+      nextBtn.classList.toggle("opacity-35", singleItem);
+      nextBtn.classList.toggle("pointer-events-none", singleItem);
+
+      const waText = `Halo Alfin, saya melihat karya "${item.client} — ${item.title}" (${item.category}) di portofolio Anda dan ingin berdiskusi untuk proyek serupa.`;
+      document.getElementById("modalWaLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+      const iframeEl = document.getElementById("modalEmbedIframe");
+      const videoEl = document.getElementById("modalDirectVideo");
+      const fallbackEl = document.getElementById("modalLocalFallback");
+      const fallbackPoster = document.getElementById("modalFallbackPoster");
+      const externalLink = document.getElementById("modalExternalLink");
+      const source = resolveEmbedSource(item);
+
+      if (source.watchUrl) {
+        externalLink.href = source.watchUrl;
+        externalLink.innerHTML = '<span class="hidden sm:inline">Buka di </span>YouTube &nearr;';
+        externalLink.classList.remove("hidden");
+      } else {
+        externalLink.classList.add("hidden");
+      }
+
+      if (source.type === "iframe") {
+        videoEl.pause();
+        videoEl.removeAttribute("src");
+        videoEl.classList.add("hidden");
+        fallbackEl.classList.add("hidden");
+        fallbackEl.classList.remove("flex");
+        iframeEl.src = source.src;
+        iframeEl.classList.remove("hidden");
+      } else if (source.type === "local-youtube") {
+        iframeEl.src = "";
+        iframeEl.classList.add("hidden");
+        videoEl.pause();
+        videoEl.removeAttribute("src");
+        videoEl.classList.add("hidden");
+        fallbackPoster.onerror = function () { this.onerror = null; this.src = item.fallbackThumb; };
+        fallbackPoster.src = item.thumb;
+        fallbackPoster.alt = item.title;
+        fallbackEl.href = source.watchUrl;
+        fallbackEl.classList.remove("hidden");
+        fallbackEl.classList.add("flex");
+      } else {
+        iframeEl.src = "";
+        iframeEl.classList.add("hidden");
+        fallbackEl.classList.add("hidden");
+        fallbackEl.classList.remove("flex");
+        videoEl.src = source.src;
+        videoEl.classList.remove("hidden");
+        videoEl.play().catch(() => {});
+      }
+
+      const modal = document.getElementById("projectModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById("projectModal");
+      if (modal.classList.contains("hidden")) return;
+      document.getElementById("modalEmbedIframe").src = "";
+      const videoEl = document.getElementById("modalDirectVideo");
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      const fallbackEl = document.getElementById("modalLocalFallback");
+      fallbackEl.classList.add("hidden");
+      fallbackEl.classList.remove("flex");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+      stopAllCardPreviews();
+    }
+
+    document.getElementById("closeProjectModal").addEventListener("click", closeProjectModal);
+    document.getElementById("prevProjectBtn").addEventListener("click", () => {
+      if (visibleProjects.length > 1) openProjectModal(currentModalIdx - 1);
+    });
+    document.getElementById("nextProjectBtn").addEventListener("click", () => {
+      if (visibleProjects.length > 1) openProjectModal(currentModalIdx + 1);
+    });
+    document.getElementById("projectModal").addEventListener("click", (e) => {
+      if (e.target.id === "projectModal") closeProjectModal();
+    });
+
+    const collabModal = document.getElementById("collabModal");
+    function closeCollabModal() {
+      if (collabModal.classList.contains("hidden")) return;
+      collabModal.classList.add("hidden");
+      collabModal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+    document.querySelectorAll("[data-open-collab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        collabModal.classList.remove("hidden");
+        collabModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+        document.getElementById("waName").focus();
+      });
+    });
+    document.getElementById("closeCollabBtn").addEventListener("click", closeCollabModal);
+    collabModal.addEventListener("click", (e) => {
+      if (e.target === collabModal) closeCollabModal();
+    });
+    document.getElementById("waBriefForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("waName").value.trim();
+      const service = document.getElementById("waService").value;
+      const notes = document.getElementById("waNotes").value.trim();
+      const msg = `Halo Alfin, saya ${name}.\nKategori: ${service}\nCatatan: ${notes || "-"}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      closeCollabModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const pModal = document.getElementById("projectModal");
+      if (!pModal.classList.contains("hidden")) {
+        if (e.key === "Escape") closeProjectModal();
+        else if (e.key === "ArrowLeft" && visibleProjects.length > 1) openProjectModal(currentModalIdx - 1);
+        else if (e.key === "ArrowRight" && visibleProjects.length > 1) openProjectModal(currentModalIdx + 1);
+      } else if (e.key === "Escape" && !collabModal.classList.contains("hidden")) {
+        closeCollabModal();
+      }
+    });
+
+    renderCategoryNav();
+    renderWorkGrid();
+  </script>
+</body>
+</html>

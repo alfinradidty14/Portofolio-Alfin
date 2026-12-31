@@ -2,934 +2,1043 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" id="viewportMeta" content="width=1200, user-scalable=yes" />
-  <script>
-    // Desktop Viewport Scaling: Menjaga layout desktop tetap utuh dan ter-skala proporsional di HP
-    (function () {
-      function adjustViewport() {
-        const targetWidth = 1200;
-        const screenWidth = window.screen.width;
-        const meta = document.getElementById('viewportMeta');
-        if (meta && screenWidth < targetWidth) {
-          const scale = screenWidth / targetWidth;
-          meta.setAttribute('content', `width=${targetWidth}, initial-scale=${scale}, minimum-scale=${scale * 0.75}, maximum-scale=3.0, user-scalable=yes`);
-        }
-      }
-      adjustViewport();
-      window.addEventListener('resize', adjustViewport);
-      window.addEventListener('orientationchange', adjustViewport);
-    })();
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfin Raditya — Director, DOP &amp; Colorist</title>
+  <meta name="description" content="Portofolio pribadi Alfin Raditya — Film Director, Cinematographer (DOP), dan Senior Colorist berbasis di Surabaya, Indonesia." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161616'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,sans-serif' font-weight='700' font-size='26' fill='%23F5F4F0'%3EAR%3C/text%3E%3C/svg%3E" />
+
+  <link rel="canonical" href="https://alfin.aphistudio.my.id/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:site_name" content="Alfin Raditya" />
+  <meta property="og:title" content="Alfin Raditya — Director, DOP &amp; Colorist" />
+  <meta property="og:description" content="Film Director, Cinematographer (DOP), dan Senior Colorist berbasis di Surabaya, Indonesia." />
+  <meta property="og:url" content="https://alfin.aphistudio.my.id/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://alfin.aphistudio.my.id/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alfin Raditya — Director, DOP &amp; Colorist" />
+  <meta name="twitter:description" content="Film Director, Cinematographer (DOP), dan Senior Colorist berbasis di Surabaya, Indonesia." />
+  <meta name="twitter:image" content="https://alfin.aphistudio.my.id/assets/og-cover.jpg" />
+
+  <!-- Structured Data (Person) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alfin Raditya",
+    "jobTitle": "Film Director, Cinematographer (DOP) & Senior Colorist",
+    "url": "https://alfin.aphistudio.my.id/",
+    "image": "https://alfin.aphistudio.my.id/assets/og-cover.jpg",
+    "email": "alfinradidty@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Surabaya",
+      "addressRegion": "Jawa Timur",
+      "addressCountry": "ID"
+    }
+  }
   </script>
-  <title>Alfinradty.Portofolio — Videographer, Editor &amp; Colorist</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <!-- Typography: Inter (Exact Swiss Neo-Grotesque matching Bent Lindberg reference) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Instrument Serif for Editorial Headlines + Plus Jakarta Sans for Sub & Body -->
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          colors: {
+            paper: '#F5F4F0',
+            ink: '#171717',
+            muted: '#575652',
+            faint: '#7E7C76',
+            rule: '#262624',
+            ruleSoft: '#C9C7C0',
+            cinema: '#111111'
+          },
           fontFamily: {
-            serifhead: ['"Instrument Serif"', 'Georgia', 'serif'],
-            jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
           }
         }
       }
     };
-
-    // Fungsi otomatis pembuat poster placeholder sinematik jika file gambar lokal belum dimasukkan ke folder
-    function createPlaceholderPoster(categoryTitle, subtitle) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
-        <defs>
-          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#141E18"/>
-            <stop offset="50%" stop-color="#0E1712"/>
-            <stop offset="100%" stop-color="#070D0A"/>
-          </linearGradient>
-          <radialGradient id="r" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#1B3B27" stop-opacity="0.75"/>
-            <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="640" height="360" fill="url(#g)"/>
-        <rect width="640" height="360" fill="url(#r)"/>
-        <circle cx="320" cy="155" r="30" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
-        <polygon points="314,143 332,155 314,167" fill="#38B663"/>
-        <text x="320" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" fill-opacity="0.95" letter-spacing="1.5" text-anchor="middle">${(categoryTitle || 'KARYA FILM').toUpperCase()}</text>
-        <text x="320" y="235" font-family="-apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="400" fill="#A1A1AA" text-anchor="middle">${subtitle || 'Aphi Studio Production'}</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
   </script>
+
   <style>
+    :root {
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --pad-desktop: 48px;
+      --pad-mobile: 20px;
+    }
+
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-style: normal;
-      background-color: #0A1912;
-      min-width: 1200px;
-      background-image:
-        radial-gradient(ellipse 65% 14% at 18% 22%, rgba(196, 178, 240, 0.72) 0%, rgba(196, 178, 240, 0) 100%),
-        radial-gradient(ellipse 60% 15% at 84% 25%, rgba(214, 190, 246, 0.68) 0%, rgba(214, 190, 246, 0) 100%),
-        radial-gradient(ellipse 65% 16% at 22% 36%, rgba(238, 184, 176, 0.72) 0%, rgba(238, 184, 176, 0) 100%),
-        radial-gradient(ellipse 70% 16% at 52% 40%, rgba(224, 198, 145, 0.75) 0%, rgba(224, 198, 145, 0) 100%),
-        radial-gradient(ellipse 60% 15% at 82% 38%, rgba(228, 175, 182, 0.65) 0%, rgba(228, 175, 182, 0) 100%),
-        radial-gradient(ellipse 75% 18% at 30% 56%, rgba(102, 148, 78, 0.45) 0%, rgba(102, 148, 78, 0) 100%),
-        radial-gradient(ellipse 70% 22% at 25% 78%, rgba(73, 182, 99, 0.28) 0%, rgba(73, 182, 99, 0) 100%),
-        radial-gradient(ellipse 65% 20% at 78% 72%, rgba(57, 123, 85, 0.32) 0%, rgba(57, 123, 85, 0) 100%),
-        linear-gradient(
-          180deg,
-          #F9F9FB 0%,
-          #F1EFF7 14%,
-          #E8DFF5 24%,
-          #E6D4DF 33%,
-          #DEC8AC 43%,
-          #6E7F55 52%,
-          #2B563C 61%,
-          #163826 74%,
-          #0D2318 88%,
-          #07140E 100%
-        );
-      color: #09090B;
+      background-color: #F5F4F0;
+      color: #171717;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
     }
 
-    .glass-light-card {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 20px 45px -15px rgba(24, 24, 27, 0.10), 0 4px 12px rgba(24, 24, 27, 0.04);
+    .site-container {
+      width: 100%;
+      max-width: 1440px;
+      margin-inline: auto;
+      padding-inline: var(--pad-mobile);
     }
-
-    .glass-dark-card {
-      background: rgba(14, 28, 20, 0.68);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45);
-    }
-
-    .headline-serif {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-weight: 400;
-      font-style: normal;
-      letter-spacing: -0.02em;
-    }
-
-    @keyframes bgClipZoom {
-      0% {
-        transform: scale(1.02);
-      }
-      100% {
-        transform: scale(1.10);
+    @media (min-width: 768px) {
+      .site-container {
+        padding-inline: var(--pad-desktop);
       }
     }
 
-    .hero-bg-clip-anim {
-      animation: bgClipZoom 3.2s ease-out infinite alternate;
+    /* Swiss Editorial Fluid Typography (Bent Lindberg Proportions) */
+    .text-hero-title {
+      font-size: clamp(2.5rem, 6.8vw, 6.4rem);
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+    }
+    .text-about-lead {
+      font-size: clamp(1.55rem, 1.05rem + 2.25vw, 3.25rem);
+      line-height: 1.10;
+      letter-spacing: -0.035em;
+    }
+    .text-work-heading {
+      font-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.75rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+    .text-contact-heading {
+      font-size: clamp(2rem, 1.3rem + 2.8vw, 3.75rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
     }
 
-    @keyframes scrollLeft {
-      0% {
-        transform: translateX(0);
+    /* Crisp Hairline Rules (0px Gap Connected Swiss Grid) */
+    .hairline-t { border-top: 1.5px solid #262624; }
+    .hairline-b { border-bottom: 1.5px solid #262624; }
+    .hairline-l { border-left: 1.5px solid #262624; }
+
+    /* Link Sweep Underline */
+    .link-sweep {
+      position: relative;
+      display: inline-block;
+    }
+    .link-sweep::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -0.2em;
+      height: 1.5px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform 0.24s var(--ease-cinema);
+    }
+    .link-sweep:hover::after,
+    .link-sweep:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Connected Swiss Grid (0px Sharp Corners, Zero Double Borders) */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      border-top: 1.5px solid #262624;
+      border-left: 1.5px solid #262624;
+    }
+    @media (min-width: 640px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      100% {
-        transform: translateX(-50%);
+    }
+    @media (min-width: 1024px) {
+      .portfolio-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
-    @keyframes scrollRight {
-      0% {
-        transform: translateX(-50%);
-      }
-      100% {
-        transform: translateX(0);
-      }
-    }
-
-    .marquee-left {
+    .project-card {
       display: flex;
-      width: max-content;
-      animation: scrollLeft 40s linear infinite;
+      flex-direction: column;
+      border-right: 1.5px solid #262624;
+      border-bottom: 1.5px solid #262624;
+      background-color: #F5F4F0;
+    }
+    .project-card .card-body {
+      transition: background-color 220ms var(--ease-cinema), color 220ms var(--ease-cinema);
+    }
+    .project-card:hover .card-body,
+    .project-card:focus-visible .card-body,
+    .project-card.is-previewing .card-body {
+      background-color: #171717;
+      color: #F5F4F0;
+    }
+    .project-card:hover .card-meta-muted,
+    .project-card:focus-visible .card-meta-muted,
+    .project-card.is-previewing .card-meta-muted {
+      color: #B8B6AE;
+    }
+    .project-card .poster-media {
+      transform: scale(1.01);
+      transition: transform 560ms var(--ease-cinema);
+    }
+    .project-card .hover-video-el {
+      opacity: 0;
+      transition: opacity 360ms var(--ease-cinema);
+    }
+    .project-card:hover .poster-media,
+    .project-card:focus-visible .poster-media,
+    .project-card.is-previewing .poster-media {
+      transform: scale(1.04);
+    }
+    .project-card:hover .hover-video-el,
+    .project-card:focus-visible .hover-video-el,
+    .project-card.is-previewing .hover-video-el {
+      opacity: 1;
     }
 
-    .marquee-right {
-      display: flex;
-      width: max-content;
-      animation: scrollRight 40s linear infinite;
+    /* Neutral Dark Cinema Modal */
+    .modal-cinema {
+      background: #141414;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
     }
 
-    .marquee-fast-left {
-      display: flex;
-      width: max-content;
-      animation: scrollLeft 30s linear infinite;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (orientation: landscape) and (max-height: 540px) {
+      .modal-player-box {
+        max-height: calc(92svh - 60px);
+      }
     }
 
-    .marquee-wrapper:hover .marquee-left,
-    .marquee-wrapper:hover .marquee-right,
-    .marquee-wrapper:hover .marquee-fast-left {
-      animation-play-state: paused;
-    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F5F4F0; }
+    ::-webkit-scrollbar-thumb { background: #B8B6AE; border-radius: 999px; }
   </style>
 </head>
-<body class="antialiased selection:bg-zinc-900 selection:text-white">
+<body class="flex min-h-screen flex-col bg-paper text-ink selection:bg-ink selection:text-paper">
 
-  <!-- SIMPLE MINIMAL NAVBAR -->
-  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-zinc-900/10 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-      
-      <!-- Brand Identity -->
-      <a href="#home" class="flex items-center gap-2 focus:outline-none">
-        <span class="w-7 h-7 rounded-full bg-zinc-950 text-white flex items-center justify-center text-base font-bold leading-none">*</span>
-        <span class="text-sm font-bold tracking-tight text-zinc-950">Alfinradty.Portofolio</span>
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION: Minimal Monochrome Pill Controls                      -->
+  <!-- ===================================================================== -->
+  <header id="siteHeader" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-transparent transition-colors duration-200">
+    <div class="site-container flex items-center justify-between gap-3 py-4 sm:py-5">
+      <a href="#top" class="text-sm font-bold tracking-[-0.03em] text-ink">
+        AR.
       </a>
 
-      <!-- Simple Navigation Links -->
-      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 bg-zinc-100/90 border border-zinc-300/80 rounded-full p-1">
-        <a href="#home" data-nav="home" class="nav-pill px-4 py-1 rounded-full text-xs font-semibold transition-all bg-white text-zinc-950 shadow-sm">Home</a>
-        <a href="#about" data-nav="about" class="nav-pill px-4 py-1 rounded-full text-xs font-medium text-zinc-700 hover:text-zinc-950 transition-all">About</a>
-        <a href="#clients" data-nav="clients" class="nav-pill px-4 py-1 rounded-full text-xs font-medium text-zinc-700 hover:text-zinc-950 transition-all">Clients</a>
-        <a href="#films" data-nav="films" class="nav-pill px-4 py-1 rounded-full text-xs font-medium text-zinc-700 hover:text-zinc-950 transition-all">Films</a>
-      </nav>
-
-      <!-- Right Action -->
-      <div class="flex items-center gap-3">
-        <a href="#contact" class="px-4 py-2 rounded-full bg-zinc-950 text-white text-xs font-semibold tracking-tight hover:bg-zinc-800 transition-colors shadow-sm">
-          Contact Us
+      <nav aria-label="Navigasi utama" class="flex items-center gap-1.5 sm:gap-2">
+        <a href="#about" class="hidden min-[360px]:inline-flex min-h-[34px] items-center rounded-full border border-rule px-3 sm:px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper">
+          About
         </a>
-      </div>
+        <a href="work.html" class="inline-flex min-h-[34px] items-center rounded-full border border-rule px-3 sm:px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper">
+          Work
+        </a>
+        <button type="button" data-open-collab
+                class="inline-flex min-h-[34px] items-center rounded-full bg-ink px-3.5 sm:px-4 py-1.5 text-xs font-medium text-paper transition-opacity hover:opacity-80 cursor-pointer whitespace-nowrap">
+          Contact
+        </button>
+      </nav>
     </div>
   </header>
 
-  <!-- 1. HERO LANDING PAGE -->
-  <section id="home" class="relative min-h-[86vh] flex items-center justify-center overflow-hidden">
-    
-    <!-- PURE PREVIEW BACKGROUND LAYER -->
-    <div id="heroBgLayer" class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden bg-zinc-900">
-      <video id="heroBgVideo" class="w-full h-full object-cover opacity-80 hidden" autoplay muted loop playsinline></video>
-      <img id="heroBgImage" src="" alt="Highlight Reel Background" class="w-full h-full object-cover opacity-80 hero-bg-clip-anim transition-opacity duration-700" />
-      
-      <!-- Soft Mesh-Matched Veil -->
-      <div class="absolute inset-0 bg-gradient-to-b from-white/40 via-[#F3EFFA]/30 to-[#EAE2F5]"></div>
-    </div>
+  <main id="top" class="flex-1">
 
-    <!-- FOREGROUND HERO CONTENT -->
-    <div class="max-w-3xl mx-auto px-4 sm:px-8 relative z-10 py-16 text-center">
-      <span class="inline-block px-3.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-zinc-900/10 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-900 mb-4 shadow-sm">
-        Videographer • Editor • Colorist
-      </span>
-
-      <!-- Editorial Serif Headline -->
-      <h1 class="headline-serif text-5xl sm:text-7xl md:text-[80px] leading-[0.98] text-zinc-950">
-        Every frame,<br />tells a story.
+    <!-- ===================================================================== -->
+    <!-- 1. BIODATA HERO (Exact Bent Lindberg Typography & Proportions)        -->
+    <!-- ===================================================================== -->
+    <section class="site-container pt-5 sm:pt-9 pb-6 sm:pb-8">
+      <h1 class="font-display text-hero-title font-semibold text-ink">
+        Alfin Raditya<br />
+        Director, DOP &amp; Colorist
       </h1>
 
-      <!-- Plus Jakarta Sans Body -->
-      <p class="mt-5 text-sm sm:text-base font-medium text-zinc-900 max-w-xl mx-auto leading-relaxed bg-white/50 backdrop-blur-sm rounded-2xl px-4 py-2.5 border border-white/60">
-        Produksi visual untuk kebutuhan brand, sekolah, musisi, dan pernikahan, serta kolaborasi freelance one-man band, editor, dan colorist bersama Production House &amp; Vendor.
-      </p>
-
-      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <a href="#films" class="px-6 py-3 rounded-full bg-zinc-950 text-white text-xs font-semibold tracking-tight hover:bg-zinc-800 transition-colors shadow-md">
-          Lihat Karya ↓
-        </a>
-        <a href="#contact" class="px-6 py-3 rounded-full bg-white/90 backdrop-blur-md border border-zinc-300 text-zinc-950 text-xs font-semibold hover:bg-white transition-colors shadow-sm">
-          Diskusi Proyek
+      <div class="mt-6 sm:mt-10 flex items-center justify-between gap-4 text-xs sm:text-sm font-semibold text-ink">
+        <span>(Surabaya, Indonesia)</span>
+        <a href="#about" class="link-sweep inline-flex items-center gap-1.5 text-ink">
+          <span aria-hidden="true">&#8600;</span>
+          <span>Scroll Down</span>
         </a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 2. WHAT I DO -->
-  <section id="skills" class="py-8">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8">
-      <div class="glass-light-card rounded-3xl px-6 py-6 sm:px-8 sm:py-7">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-zinc-900/10">
-          <h2 class="headline-serif text-3xl sm:text-4xl text-zinc-950 leading-none">
-            What I Do
-          </h2>
-          <p class="text-xs font-medium text-zinc-700">
-            Layanan produksi langsung maupun freelance untuk PH &amp; Vendor.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-4 pt-5">
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950">Video Yearbook</h3>
-            <p class="text-xs font-normal text-zinc-700 leading-relaxed mt-0.5">
-              Dokumentasi cerita angkatan sekolah dengan pendekatan sinematik yang hangat.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950">Music Videos</h3>
-            <p class="text-xs font-normal text-zinc-700 leading-relaxed mt-0.5">
-              Visualisasi lagu melalui konsep kreatif, kamera dinamis, dan ritme editing.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950">Company Profile</h3>
-            <p class="text-xs font-normal text-zinc-700 leading-relaxed mt-0.5">
-              Video profil perusahaan untuk menampilkan identitas dan kredibilitas bisnis.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950">Wedding Videos</h3>
-            <p class="text-xs font-normal text-zinc-700 leading-relaxed mt-0.5">
-              Dokumentasi pernikahan yang merangkum momen sakral dan emosi pasangan.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950">One-Man Band &amp; Editing</h3>
-            <p class="text-xs font-normal text-zinc-700 leading-relaxed mt-0.5">
-              Eksekusi syuting mandiri di lapangan hingga penyuntingan offline dan online.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-950">Color Grading</h3>
-            <p class="text-xs font-normal text-zinc-700 leading-relaxed mt-0.5">
-              Penyelarasan warna antar-kamera, skin tone, dan look visual di DaVinci Resolve.
-            </p>
-          </div>
-        </div>
+    <!-- ===================================================================== -->
+    <!-- 2. FULL-WIDTH COLOR PORTRAIT BANNER                                   -->
+    <!-- ===================================================================== -->
+    <section class="w-full overflow-hidden bg-ink">
+      <div class="relative aspect-[16/10] sm:aspect-[16/8.2] lg:aspect-[16/7.4] w-full overflow-hidden">
+        <img src="assets/images/alfin-hero.jpg"
+             alt="Alfin Raditya — Film Director, Cinematographer & Senior Colorist"
+             loading="eager"
+             fetchpriority="high"
+             decoding="async"
+             class="h-full w-full object-cover object-[50%_24%]" />
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 3. WHO AM I + BEHIND THE SCENES -->
-  <section id="about" class="py-16 overflow-hidden">
-    <div class="max-w-3xl mx-auto px-4 sm:px-8 text-center mb-10">
-      <h2 class="headline-serif text-4xl sm:text-5xl text-zinc-950">
-        Who Am I?
-      </h2>
-      <p class="mt-3 text-sm sm:text-base font-medium text-zinc-900 leading-relaxed">
-        Videografer, editor, dan colorist yang berfokus pada penceritaan visual yang rapi dan efektif. Terbiasa menangani proyek langsung dari tahap konsep maupun bergabung sebagai freelancer di dalam tim Production House dan Vendor.
-      </p>
-    </div>
-
-    <!-- Behind The Scenes (BTS) Auto-Scrolling Strip -->
-    <div class="marquee-wrapper relative py-2 pointer-events-none select-none">
-      <div class="marquee-fast-left gap-4 px-4">
-        <div class="flex items-center gap-4">
-          <div class="w-72 h-44 rounded-2xl overflow-hidden border border-white/60 shadow-md relative bg-zinc-900 shrink-0">
-            <img src="assets/bts/bts-1.jpg" onerror="this.onerror=null; this.src=createPlaceholderPoster('BEHIND THE SCENES', 'assets/bts/bts-1.jpg');" alt="Behind the scenes" class="w-full h-full object-cover" />
-            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-semibold text-white">Behind the scenes</span>
+    <!-- ===================================================================== -->
+    <!-- 3. (About Me): Connected 0px-Gap Hairline Grid                        -->
+    <!-- ===================================================================== -->
+    <section id="about" class="scroll-mt-16 hairline-t hairline-b">
+      <div class="site-container">
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="py-10 sm:py-14 lg:py-16 md:col-span-8 md:pr-10 lg:pr-14">
+            <h2 class="font-display text-about-lead font-semibold text-ink">
+              Sebagai Film Director, Cinematographer, dan Senior Colorist, saya berfokus pada penyutradaraan naratif, sinematografi terukur, dan color grading berkarakter.
+            </h2>
           </div>
-          <div class="w-72 h-44 rounded-2xl overflow-hidden border border-white/60 shadow-md relative bg-zinc-900 shrink-0">
-            <img src="assets/bts/bts-2.jpg" onerror="this.onerror=null; this.src=createPlaceholderPoster('BEHIND THE SCENES', 'assets/bts/bts-2.jpg');" alt="Behind the scenes" class="w-full h-full object-cover" />
-            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-semibold text-white">Behind the scenes</span>
-          </div>
-          <div class="w-72 h-44 rounded-2xl overflow-hidden border border-white/60 shadow-md relative bg-zinc-900 shrink-0">
-            <img src="assets/bts/bts-3.jpg" onerror="this.onerror=null; this.src=createPlaceholderPoster('BEHIND THE SCENES', 'assets/bts/bts-3.jpg');" alt="Behind the scenes" class="w-full h-full object-cover" />
-            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-semibold text-white">Behind the scenes</span>
-          </div>
-          <div class="w-72 h-44 rounded-2xl overflow-hidden border border-white/60 shadow-md relative bg-zinc-900 shrink-0">
-            <img src="assets/bts/bts-4.jpg" onerror="this.onerror=null; this.src=createPlaceholderPoster('BEHIND THE SCENES', 'assets/bts/bts-4.jpg');" alt="Behind the scenes" class="w-full h-full object-cover" />
-            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-semibold text-white">Behind the scenes</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-4" aria-hidden="true">
-          <div class="w-72 h-44 rounded-2xl overflow-hidden border border-white/60 shadow-md relative bg-zinc-900 shrink-0">
-            <img src="assets/bts/bts-1.jpg" onerror="this.onerror=null; this.src=createPlaceholderPoster('BEHIND THE SCENES', 'assets/bts/bts-1.jpg');" alt="Behind the scenes" class="w-full h-full object-cover" />
-            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-semibold text-white">Behind the scenes</span>
-          </div>
-          <div class="w-72 h-44 rounded-2xl overflow-hidden border border-white/60 shadow-md relative bg-zinc-900 shrink-0">
-            <img src="assets/bts/bts-2.jpg" onerror="this.onerror=null; this.src=createPlaceholderPoster('BEHIND THE SCENES', 'assets/bts/bts-2.jpg');" alt="Behind the scenes" class="w-full h-full object-cover" />
-            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-semibold text-white">Behind the scenes</span>
-          </div>
-          <div class="w-72 h-44 rounded-2xl overflow-hidden border border-white/60 shadow-md relative bg-zinc-900 shrink-0">
-            <img src="assets/bts/bts-3.jpg" onerror="this.onerror=null; this.src=createPlaceholderPoster('BEHIND THE SCENES', 'assets/bts/bts-3.jpg');" alt="Behind the scenes" class="w-full h-full object-cover" />
-            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-semibold text-white">Behind the scenes</span>
-          </div>
-          <div class="w-72 h-44 rounded-2xl overflow-hidden border border-white/60 shadow-md relative bg-zinc-900 shrink-0">
-            <img src="assets/bts/bts-4.jpg" onerror="this.onerror=null; this.src=createPlaceholderPoster('BEHIND THE SCENES', 'assets/bts/bts-4.jpg');" alt="Behind the scenes" class="w-full h-full object-cover" />
-            <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-semibold text-white">Behind the scenes</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 4. OUR CLIENTS -->
-  <section id="clients" class="py-12 text-white overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 text-center mb-7">
-      <h2 class="headline-serif text-4xl sm:text-5xl text-white drop-shadow-sm">
-        Our Clients.
-      </h2>
-    </div>
+          <div class="flex flex-col justify-between gap-8 border-t-[1.5px] border-rule py-8 sm:py-14 lg:py-16 md:col-span-4 md:border-t-0 md:border-l-[1.5px] md:pl-10 lg:pl-12">
+            <div>
+              <p class="text-xs sm:text-sm font-semibold text-ink">(About Me)</p>
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                Berbasis di Surabaya, Indonesia. Terbuka untuk kolaborasi film, komersial, dokumenter, music video, serta color grading jarak jauh di seluruh Indonesia.
+              </p>
+            </div>
 
-    <div class="marquee-wrapper relative">
-      <div id="clientsMarqueeTrack" class="marquee-right gap-4 px-4">
-        <!-- Populated dynamically via JS from PORTFOLIO_CONFIG.clients -->
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. OUR FILMS -->
-  <section id="films" class="py-16 text-white overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 text-center mb-12">
-      <h2 class="headline-serif text-5xl sm:text-6xl text-white">
-        Our Films.
-      </h2>
-      <p class="mt-2 text-sm font-medium text-emerald-100/85">
-        Pilih kategori proyek dan klik See Trailer untuk memutar video.
-      </p>
-    </div>
-
-    <!-- Container for the 4 Category Rows -->
-    <div id="filmsRowsContainer" class="space-y-10">
-      <!-- Dynamically rendered from PORTFOLIO_CONFIG.categories -->
-    </div>
-  </section>
-
-  <!-- 6. CONTACT SECTION -->
-  <section id="contact" class="py-20 text-white">
-    <div class="max-w-3xl mx-auto px-4 sm:px-8 text-center">
-      <h2 class="headline-serif text-5xl sm:text-6xl text-white">
-        Have a story to tell?
-      </h2>
-      <p class="mt-3 text-sm sm:text-base font-normal text-emerald-100/80 max-w-lg mx-auto leading-relaxed">
-        Diskusikan kebutuhan produksi atau jadwal proyek Anda langsung melalui WhatsApp.
-      </p>
-
-      <!-- Minimal Inquiry Form -->
-      <div class="mt-7 glass-dark-card p-6 sm:p-8 rounded-3xl text-left max-w-xl mx-auto">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-          <div>
-            <label for="clientTypeSelect" class="block text-xs font-semibold text-emerald-100/90 mb-1.5">Tipe Kolaborasi</label>
-            <select id="clientTypeSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-xs font-medium text-white bg-black/45 focus:outline-none focus:border-emerald-400">
-              <option value="Direct Client (Full Production)">Direct Client — Full Production</option>
-              <option value="PH / Vendor (Freelance Videographer)">PH / Vendor — Freelance Videographer</option>
-              <option value="PH / Vendor (Freelance Editor / Colorist)">PH / Vendor — Freelance Editor / Colorist</option>
-            </select>
-          </div>
-          <div>
-            <label for="categorySelect" class="block text-xs font-semibold text-emerald-100/90 mb-1.5">Kategori Proyek</label>
-            <select id="categorySelect" class="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-xs font-medium text-white bg-black/45 focus:outline-none focus:border-emerald-400">
-              <option value="Video Yearbook">Video Yearbook</option>
-              <option value="Music Video">Music Video (MV)</option>
-              <option value="Company Profile">Company Profile</option>
-              <option value="Wedding Videos">Wedding Videos</option>
-              <option value="Color Grading / Editing Only">Color Grading / Post-Production</option>
-            </select>
-          </div>
-        </div>
-        <div class="mb-5">
-          <label for="projectNoteInput" class="block text-xs font-semibold text-emerald-100/90 mb-1.5">Catatan Proyek</label>
-          <input id="projectNoteInput" type="text" placeholder="Lokasi, tanggal rencana syuting, atau kebutuhan produksi..." class="w-full px-3.5 py-2.5 rounded-xl border border-white/20 text-xs font-normal text-white bg-black/45 placeholder-zinc-400 focus:outline-none focus:border-emerald-400" />
-        </div>
-        <div class="pt-2 flex items-center justify-start">
-          <button id="generateWaBtn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#38B663] text-zinc-950 text-xs font-bold tracking-tight hover:bg-[#46C973] hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg flex items-center justify-center gap-2">
-            <span>Let's Collaborate →</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="py-10 border-t border-white/10 text-zinc-400">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <div class="flex items-center gap-2">
-        <span class="w-5 h-5 rounded-full bg-white text-zinc-950 flex items-center justify-center font-bold text-xs">*</span>
-        <span class="font-semibold text-white">Alfinradty.Portofolio</span>
-      </div>
-      <div class="flex items-center gap-6 font-normal text-zinc-400">
-        <a href="#home" class="hover:text-white">Home</a>
-        <a href="#films" class="hover:text-white">Films</a>
-        <a href="#clients" class="hover:text-white">Clients</a>
-        <a href="#contact" class="hover:text-white">Contact</a>
-      </div>
-      <p class="font-normal">© 2026 Alfinradty.Portofolio. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <!-- GOOGLE DRIVE VIDEO PLAYER MODAL -->
-  <div id="driveModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-zinc-900 text-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-white/15">
-      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4">
-        <div>
-          <span id="modalCategoryBadge" class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400 block">CATEGORY</span>
-          <h3 id="modalFilmTitle" class="text-base font-bold text-white">Judul Proyek</h3>
-        </div>
-        <button id="closeDriveModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center">
-          ✕
-        </button>
-      </div>
-
-      <!-- Video Embed Area -->
-      <div class="aspect-video w-full bg-black relative flex items-center justify-center overflow-hidden">
-        <iframe id="driveIframe" title="Google Drive Video Preview" class="w-full h-full hidden" allow="autoplay; fullscreen"></iframe>
-        
-        <div id="driveFallbackView" class="w-full h-full relative flex flex-col items-center justify-center text-center p-6">
-          <img id="modalFallbackImg" src="" alt="Preview Frame" class="absolute inset-0 w-full h-full object-cover opacity-35" />
-          <div class="relative z-10 max-w-md bg-zinc-900/95 backdrop-blur-md p-6 rounded-2xl border border-white/15 text-white shadow-xl">
-            <span class="px-2.5 py-1 rounded-full bg-white/15 text-white text-[10px] font-semibold uppercase tracking-wider">Google Drive Stream</span>
-            <h4 id="modalFallbackTitle" class="text-base font-bold mt-3">Judul Film</h4>
-            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-              Saat link Google Drive asli dimasukkan pada <code class="bg-white/10 px-1 py-0.5 rounded text-[11px]">PORTFOLIO_CONFIG</code>, video langsung diputar di layar ini.
-            </p>
-            <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <a id="modalExternalDriveLink" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-200 transition-colors">
-                Buka di Google Drive ↗
+            <!-- Monochrome Circular Contact Buttons (100% Personal) -->
+            <div class="flex items-center gap-2.5">
+              <a href="mailto:alfinradidty@gmail.com" aria-label="Email Alfin Raditya"
+                 class="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-paper transition-opacity hover:opacity-75">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="M3 7l9 6 9-6"/>
+                </svg>
+              </a>
+              <a href="https://wa.me/6287863716539?text=Halo%20Alfin%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi%20mengenai%20proyek%20video."
+                 target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Alfin Raditya"
+                 class="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-paper transition-opacity hover:opacity-75">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+              </a>
+              <a href="#work" aria-label="Lihat Karya"
+                 class="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-paper transition-opacity hover:opacity-75">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>
+                </svg>
               </a>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="px-6 py-3 bg-zinc-950 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
-        <div>
-          <span class="font-semibold text-zinc-200">Role:</span> <span id="modalFilmRole">One-Man Band &amp; Colorist</span>
+    <!-- ===================================================================== -->
+    <!-- 4. (What I Do): 2x2 Connected Hairline Grid (0px Gap Intersections)   -->
+    <!-- ===================================================================== -->
+    <section id="roles" class="hairline-b">
+      <div class="site-container">
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="flex items-start justify-between py-8 sm:py-10 lg:py-12 md:col-span-4 md:pr-10">
+            <span class="text-xs sm:text-sm font-semibold text-ink">(What I Do)</span>
+            <span class="text-base font-semibold text-ink" aria-hidden="true">&#8600;</span>
+          </div>
+
+          <div class="md:col-span-8 md:border-l-[1.5px] md:border-rule">
+            <div class="grid grid-cols-1 sm:grid-cols-2">
+              <div class="flex flex-col justify-between gap-6 border-t-[1.5px] md:border-t-0 border-b-[1.5px] border-rule py-8 sm:p-10 lg:p-12">
+                <div>
+                  <h3 class="font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] text-ink">Directing</h3>
+                  <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                    Penyutradaraan naratif, pengembangan treatment, arahan emosi talent, dan konsistensi visi hingga final cut.
+                  </p>
+                </div>
+                <p class="text-[11px] font-medium tracking-[0.02em] text-faint">Treatment &middot; Storyboard &middot; Blocking</p>
+              </div>
+
+              <div class="flex flex-col justify-between gap-6 border-b-[1.5px] border-rule py-8 sm:p-10 lg:p-12 sm:border-l-[1.5px]">
+                <div>
+                  <h3 class="font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] text-ink">Cinematography (DOP)</h3>
+                  <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                    Perancangan shotlist, tata cahaya, pemilihan lensa, dan komposisi kamera yang presisi sesuai karakter cerita.
+                  </p>
+                </div>
+                <p class="text-[11px] font-medium tracking-[0.02em] text-faint">Camera &middot; Lighting &middot; Shot Design</p>
+              </div>
+
+              <div class="flex flex-col justify-between gap-6 border-b-[1.5px] sm:border-b-0 border-rule py-8 sm:p-10 lg:p-12">
+                <div>
+                  <h3 class="font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] text-ink">Color Grading</h3>
+                  <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                    Look development dan finishing sinematik dengan manajemen warna presisi untuk film maupun komersial.
+                  </p>
+                </div>
+                <p class="text-[11px] font-medium tracking-[0.02em] text-faint">DaVinci Resolve Studio &middot; DWG / ACES</p>
+              </div>
+
+              <div class="flex flex-col justify-between gap-6 py-8 sm:p-10 lg:p-12 sm:border-l-[1.5px] border-rule">
+                <div>
+                  <h3 class="font-display text-lg sm:text-xl font-semibold tracking-[-0.02em] text-ink">Film &amp; Commercial</h3>
+                  <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                    Documentary, Music Video, Company Profile, School Profile, Yearbook Films, dan Event Production.
+                  </p>
+                </div>
+                <p class="text-[11px] font-medium tracking-[0.02em] text-faint">Premiere Pro &middot; After Effects &middot; Blender</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="truncate max-w-md">
-          <span id="modalDriveUrlText" class="font-mono text-[11px]">Google Drive</span>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SELECTED WORK (Clean 3-Work Row + More Work Link — No Filters)     -->
+    <!-- ===================================================================== -->
+    <section id="work" class="scroll-mt-16 hairline-b py-14 sm:py-20">
+      <div class="site-container">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-ink">(Selected Work)</p>
+            <h2 class="mt-2 font-display text-work-heading font-semibold text-ink">
+              Selected Work
+            </h2>
+          </div>
+
+          <a href="work.html"
+             class="link-sweep inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+            <span>More Work</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div id="workGrid" class="portfolio-grid mt-10">
+          <!-- Rendered dynamically (3 Selected Works) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. MINIMAL MONOCHROME CONTACT (Connected 0px-Gap Columns)             -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="hairline-b">
+      <div class="site-container">
+        <div class="grid grid-cols-1 md:grid-cols-12">
+          <div class="py-12 sm:py-16 md:col-span-6 md:pr-10">
+            <p class="text-xs sm:text-sm font-semibold text-ink">(Contact)</p>
+            <h2 class="mt-3 font-display text-contact-heading font-semibold text-ink">
+              <button type="button" data-open-collab class="text-left transition-opacity hover:opacity-70 cursor-pointer">
+                Let&rsquo;s Talk &rarr;
+              </button>
+            </h2>
+          </div>
+
+          <div class="border-t-[1.5px] border-rule py-8 sm:py-16 md:col-span-3 md:border-t-0 md:border-l-[1.5px] md:pl-8 lg:pl-10">
+            <h3 class="text-xs sm:text-sm font-semibold text-ink">Direct</h3>
+            <div class="mt-3 space-y-2 text-sm text-muted">
+              <p>
+                <a href="mailto:alfinradidty@gmail.com" class="link-sweep text-ink font-medium hover:opacity-70">
+                  alfinradidty@gmail.com
+                </a>
+              </p>
+              <p>
+                <a href="https://wa.me/6287863716539?text=Halo%20Alfin%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi%20mengenai%20proyek%20video."
+                   target="_blank" rel="noopener noreferrer"
+                   class="link-sweep text-ink font-medium hover:opacity-70">
+                  WhatsApp Direct &nearr;
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t-[1.5px] border-rule py-8 sm:py-16 md:col-span-3 md:border-t-0 md:border-l-[1.5px] md:pl-8 lg:pl-10">
+            <h3 class="text-xs sm:text-sm font-semibold text-ink">Location</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Surabaya, Indonesia.<br />
+              Available Nationwide.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="site-container flex flex-wrap items-center justify-between gap-4 py-6 text-xs text-muted">
+      <p>&copy; 2026 Alfin Raditya.</p>
+      <a href="#top" class="link-sweep text-ink font-medium">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- NEUTRAL DARK CINEMA MODAL (100% Personal Credits)                     -->
+  <!-- ===================================================================== -->
+  <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/88 p-3 sm:p-8 backdrop-blur-md">
+    <div class="modal-cinema relative w-full max-w-6xl max-h-[92svh] overflow-y-auto text-paper">
+      <div class="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-white/10 bg-[#141414]/95 px-4 sm:px-6 py-3.5 backdrop-blur-md">
+        <span id="modalCategoryPill" class="whitespace-nowrap shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-paper">
+          Category
+        </span>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+             class="hidden whitespace-nowrap shrink-0 rounded-full border border-white/15 px-3 py-1.5 text-xs font-medium text-white/75 transition-colors hover:border-white/40 hover:text-white">
+            <span class="hidden sm:inline">Buka di </span>YouTube &nearr;
+          </a>
+          <button id="closeProjectModal" type="button" aria-label="Tutup modal"
+                  class="shrink-0 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/75 transition-colors hover:border-white/40 hover:text-white cursor-pointer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,332px)_minmax(0,1fr)]">
+        <div class="order-2 lg:order-1 flex flex-col justify-between border-t lg:border-t-0 lg:border-r border-white/10 p-6 sm:p-7">
+          <div>
+            <header>
+              <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-semibold leading-tight text-white">
+                Project Title
+              </h3>
+              <p id="modalSubtitle" class="mt-1 text-sm text-white/65">
+                Project Subtitle
+              </p>
+            </header>
+
+            <dl class="mt-5 space-y-3 text-sm">
+              <div>
+                <dt class="font-semibold text-white">Client / Project</dt>
+                <dd id="modalClient" class="text-white/70">Client Name</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-white">Role</dt>
+                <dd id="modalRole" class="text-white/70">Director, DOP &amp; Colorist</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-white">Color Suite</dt>
+                <dd id="modalColorist" class="text-white/70">DaVinci Resolve Studio</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" id="prevProjectBtn" aria-label="Proyek sebelumnya"
+                      class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/75 hover:border-white/40 hover:text-white transition-colors cursor-pointer">
+                &larr;
+              </button>
+              <button type="button" id="nextProjectBtn" aria-label="Proyek berikutnya"
+                      class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/75 hover:border-white/40 hover:text-white transition-colors cursor-pointer">
+                &rarr;
+              </button>
+            </div>
+
+            <a id="modalWaLink" href="#" target="_blank" rel="noopener noreferrer"
+               class="link-sweep whitespace-nowrap text-xs sm:text-sm font-medium text-white">
+              Diskusi Proyek Serupa &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div class="modal-player-box order-1 lg:order-2 relative aspect-video w-full self-center bg-black flex items-center justify-center overflow-hidden">
+          <iframe id="modalEmbedIframe"
+                  class="hidden h-full w-full border-0"
+                  src=""
+                  title="Pemutar Video Alfin Raditya"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowfullscreen></iframe>
+
+          <video id="modalDirectVideo"
+                 class="hidden h-full w-full object-cover"
+                 controls
+                 playsinline
+                 loop></video>
+
+          <a id="modalLocalFallback"
+             href="#"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="hidden group relative h-full w-full items-center justify-center overflow-hidden bg-black">
+            <img id="modalFallbackPoster" src="" alt="" class="absolute inset-0 h-full w-full object-cover opacity-75 transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20"></div>
+            <div class="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
+              <span class="flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink transition-transform duration-300 group-hover:scale-110">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>
+                </svg>
+              </span>
+              <span class="text-sm font-semibold text-white">
+                Putar di YouTube &nearr;
+              </span>
+            </div>
+          </a>
         </div>
       </div>
     </div>
   </div>
 
-  <script>
-    // ============================================================================
-    // PUSAT KONFIGURASI PORTOFOLIO ALFIN RADITYA
-    // ============================================================================
-    // 💡 PANDUAN MENGGANTI KARYA & THUMBNAIL DARI FOLDER:
-    //
-    // 1. THUMBNAIL VIDEO:
-    //    - Simpan file gambar Anda ke folder: assets/thumbnails/
-    //      (Contoh: yearbook-1.jpg, mv-1.jpg, compro-1.jpg, wedding-1.jpg)
-    //    - Tulis nama/path filenya pada 'thumb' di daftar karya di bawah.
-    //
-    // 2. LINK GOOGLE DRIVE:
-    //    - Masukkan link share video Google Drive pada atribut 'driveUrl'.
-    //    - Video akan otomatis dapat diputar saat klien klik tombol "See Trailer".
-    //
-    // 3. FOTO BEHIND THE SCENES:
-    //    - Simpan foto syuting ke folder: assets/bts/
-    //      (Diberi nama: bts-1.jpg, bts-2.jpg, bts-3.jpg, bts-4.jpg)
-    //
-    // 4. LOGO KLIEN:
-    //    - Simpan file logo ke folder: assets/clients/ (contoh: logo-client.png)
-    //    - Atau biarkan 'logoUrl' kosong ("") untuk menggunakan ikon minimalis bawaan.
-    // ============================================================================
+  <!-- ===================================================================== -->
+  <!-- MONOCHROME QUICK-BRIEF MODAL (WHATSAPP — Sharp 0px Swiss Frame)       -->
+  <!-- ===================================================================== -->
+  <div id="collabModal" role="dialog" aria-modal="true" aria-labelledby="collabModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md max-h-[92svh] overflow-y-auto border-[1.5px] border-rule bg-paper p-6 sm:p-8 text-ink shadow-2xl">
+      <div class="flex items-center justify-between pb-4 hairline-b">
+        <h3 id="collabModalTitle" class="font-display text-xl font-semibold text-ink">Let&rsquo;s Talk</h3>
+        <button type="button" id="closeCollabBtn" aria-label="Tutup form"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
 
-    const PORTFOLIO_CONFIG = {
-      // 1. VIDEO / GAMBAR BACKGROUND HERO
-      heroVideoLoopUrl: "",
-      heroBackgroundClips: [
-        "assets/thumbnails/yearbook-1.jpg",
-        "assets/thumbnails/mv-1.jpg",
-        "assets/thumbnails/compro-1.jpg",
-        "assets/thumbnails/wedding-1.jpg"
-      ],
-
-      // 2. DAFTAR LOGO KLIEN & PARTNER PH
-      clients: [
-        {
-          name: "FINOVA STUDIO",
-          type: "Post-Production",
-          logoUrl: "assets/clients/finova.png",
-          svgFallback: `<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="white"/><path d="M10 10H22V13H13.5V15.5H20V18.5H13.5V23H10V10Z" fill="#09090B"/></svg>`
-        },
-        {
-          name: "SMAN 1 SURABAYA",
-          type: "Yearbook Client",
-          logoUrl: "assets/clients/sman1.png",
-          svgFallback: `<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="white"/><path d="M16 7L24 12V20L16 25L8 20V12L16 7Z" stroke="#09090B" stroke-width="2.2"/></svg>`
-        },
-        {
-          name: "SINEMA INDIE",
-          type: "PH Partner",
-          logoUrl: "assets/clients/sinema-indie.png",
-          svgFallback: `<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="white"/><rect x="7" y="10" width="13" height="12" rx="2" stroke="#09090B" stroke-width="2"/><path d="M20 13.5L25 10.5V21.5L20 18.5V13.5Z" fill="#09090B"/></svg>`
-        },
-        {
-          name: "NUSANTARA ENERGI",
-          type: "Corporate Client",
-          logoUrl: "assets/clients/nusantara-energi.png",
-          svgFallback: `<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="white"/><path d="M17.5 8L10 17.5H16L14.5 24L22 14.5H16L17.5 8Z" fill="#09090B"/></svg>`
-        },
-        {
-          name: "AURA WEDDING",
-          type: "Wedding Vendor",
-          logoUrl: "assets/clients/aura-wedding.png",
-          svgFallback: `<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="white"/><circle cx="13.5" cy="16" r="5" stroke="#09090B" stroke-width="2"/><circle cx="18.5" cy="16" r="5" stroke="#09090B" stroke-width="2"/></svg>`
-        },
-        {
-          name: "ECHO RECORDS",
-          type: "Music Label",
-          logoUrl: "assets/clients/echo-records.png",
-          svgFallback: `<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="6" fill="white"/><circle cx="16" cy="16" r="7.5" stroke="#09090B" stroke-width="2"/><circle cx="16" cy="16" r="2.2" fill="#09090B"/></svg>`
-        }
-      ],
-
-      // 3. DAFTAR KARYA FILM PER KATEGORI (4 Baris Berjalan Terpisah)
-      categories: [
-        {
-          key: "yearbook",
-          rowId: "row-yearbook",
-          name: "Video Yearbook",
-          direction: "left",
-          items: [
-            {
-              title: "Memoria Senja — SMAN 1",
-              role: "One-Man Band & Colorist",
-              thumb: "assets/thumbnails/yearbook-1.jpg",
-              driveUrl: "https://drive.google.com/file/d/1YB_SMAN1_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Epilog Putih Abu — SMAN 5",
-              role: "Director, Editor & Colorist",
-              thumb: "assets/thumbnails/yearbook-2.jpg",
-              driveUrl: "https://drive.google.com/file/d/1YB_SMAN5_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Antologi Angkatan — SMAK St. Louis",
-              role: "Freelance Cameraman & Colorist",
-              thumb: "assets/thumbnails/yearbook-3.jpg",
-              driveUrl: "https://drive.google.com/file/d/1YB_STLOUIS_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Kilas Balik — MAN 2 Kota",
-              role: "Full Production",
-              thumb: "assets/thumbnails/yearbook-4.jpg",
-              driveUrl: "https://drive.google.com/file/d/1YB_MAN2_DriveLink/view?usp=sharing"
-            }
-          ]
-        },
-        {
-          key: "mv",
-          rowId: "row-mv",
-          name: "Music Videos",
-          direction: "right",
-          items: [
-            {
-              title: "Di Ambang Sadar",
-              role: "DOP, Editor & Colorist",
-              thumb: "assets/thumbnails/mv-1.jpg",
-              driveUrl: "https://drive.google.com/file/d/1MV_AMBANG_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Frekuensi Malam",
-              role: "Colorist & Online Editor",
-              thumb: "assets/thumbnails/mv-2.jpg",
-              driveUrl: "https://drive.google.com/file/d/1MV_FREKUENSI_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Luruh Dalam Nada",
-              role: "One-Man Band Production",
-              thumb: "assets/thumbnails/mv-3.jpg",
-              driveUrl: "https://drive.google.com/file/d/1MV_LURUH_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Monolog Kota",
-              role: "Videographer & Colorist",
-              thumb: "assets/thumbnails/mv-4.jpg",
-              driveUrl: "https://drive.google.com/file/d/1MV_MONOLOG_DriveLink/view?usp=sharing"
-            }
-          ]
-        },
-        {
-          key: "compro",
-          rowId: "row-compro",
-          name: "Company Profile",
-          direction: "left",
-          items: [
-            {
-              title: "PT Nusantara Energi",
-              role: "One-Man Band & Colorist",
-              thumb: "assets/thumbnails/compro-1.jpg",
-              driveUrl: "https://drive.google.com/file/d/1CP_NUSANTARA_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Finova Manufacture",
-              role: "Freelance DOP & Editor",
-              thumb: "assets/thumbnails/compro-2.jpg",
-              driveUrl: "https://drive.google.com/file/d/1CP_FINOVA_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Klinik Utama Medika",
-              role: "Videographer, Editor & Color",
-              thumb: "assets/thumbnails/compro-3.jpg",
-              driveUrl: "https://drive.google.com/file/d/1CP_MEDIKA_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Arka Architects",
-              role: "One-Man Band Production",
-              thumb: "assets/thumbnails/compro-4.jpg",
-              driveUrl: "https://drive.google.com/file/d/1CP_ARKA_DriveLink/view?usp=sharing"
-            }
-          ]
-        },
-        {
-          key: "wedding",
-          rowId: "row-wedding",
-          name: "Wedding Videos",
-          direction: "right",
-          items: [
-            {
-              title: "Raka & Nadia — Pine Forest",
-              role: "One-Man Band & Colorist",
-              thumb: "assets/thumbnails/wedding-1.jpg",
-              driveUrl: "https://drive.google.com/file/d/1WD_RAKANADIA_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Dimas & Clara — Intimate Vows",
-              role: "Freelance Editor & Colorist",
-              thumb: "assets/thumbnails/wedding-2.jpg",
-              driveUrl: "https://drive.google.com/file/d/1WD_DIMASCLARA_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Reza & Anindya — Garden Story",
-              role: "Videographer & Editor",
-              thumb: "assets/thumbnails/wedding-3.jpg",
-              driveUrl: "https://drive.google.com/file/d/1WD_REZAANINDYA_DriveLink/view?usp=sharing"
-            },
-            {
-              title: "Bagas & Tiara — Morning Light",
-              role: "Shooter & Colorist",
-              thumb: "assets/thumbnails/wedding-4.jpg",
-              driveUrl: "https://drive.google.com/file/d/1WD_BAGASTIARA_DriveLink/view?usp=sharing"
-            }
-          ]
-        }
-      ]
-    };
-
-    // Inisialisasi rotasi background clip hero
-    let currentBgClipIdx = 0;
-    let bgLoopInterval = null;
-
-    function initHeroBackgroundLoop() {
-      const videoEl = document.getElementById("heroBgVideo");
-      const imgEl = document.getElementById("heroBgImage");
-
-      if (PORTFOLIO_CONFIG.heroVideoLoopUrl && PORTFOLIO_CONFIG.heroVideoLoopUrl.trim() !== "") {
-        videoEl.src = PORTFOLIO_CONFIG.heroVideoLoopUrl;
-        videoEl.classList.remove("hidden");
-        imgEl.classList.add("hidden");
-        return;
-      }
-
-      const clips = PORTFOLIO_CONFIG.heroBackgroundClips;
-      if (!clips || !clips.length) return;
-      
-      imgEl.onerror = function() {
-        this.src = createPlaceholderPoster("ALFINRADTY", "Videographer • Editor • Colorist");
-      };
-      imgEl.src = clips[0];
-
-      if (bgLoopInterval) clearInterval(bgLoopInterval);
-      bgLoopInterval = setInterval(() => {
-        currentBgClipIdx = (currentBgClipIdx + 1) % clips.length;
-        imgEl.src = clips[currentBgClipIdx];
-      }, 3500);
-    }
-
-    // Render daftar logo klien
-    function renderClientLogos() {
-      const track = document.getElementById("clientsMarqueeTrack");
-      if (!track) return;
-      const buildSet = (isAriaHidden) => `
-        <div class="flex items-center gap-4" ${isAriaHidden ? 'aria-hidden="true"' : ''}>
-          ${PORTFOLIO_CONFIG.clients.map((client) => {
-            const hasLogo = client.logoUrl && client.logoUrl.trim() !== "";
-            const logoContent = hasLogo
-              ? `<div class="relative flex items-center">
-                   <img src="${client.logoUrl}"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-                        alt="${client.name}"
-                        class="h-7 w-auto object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-all" />
-                   <div style="display:none">${client.svgFallback}</div>
-                 </div>`
-              : client.svgFallback;
-            return `
-              <div class="group px-5 py-3.5 rounded-2xl glass-dark-card hover:border-white/40 flex items-center gap-3 shrink-0 transition-all">
-                <div class="opacity-95 group-hover:opacity-100 transition-opacity shrink-0">
-                  ${logoContent}
-                </div>
-                <div>
-                  <p class="text-xs font-bold text-white leading-none">${client.name}</p>
-                  <p class="text-[10px] font-medium text-emerald-100/80 mt-1">${client.type}</p>
-                </div>
-              </div>
-            `;
-          }).join("")}
+      <form id="waBriefForm" class="mt-5 space-y-4">
+        <div>
+          <label for="waName" class="block text-xs font-medium text-muted mb-1.5">Nama / Instansi</label>
+          <input type="text" id="waName" name="waName" required placeholder="Contoh: SMAN 1 Surabaya / Brand"
+                 class="w-full border border-ruleSoft bg-white px-3.5 py-2.5 text-sm text-ink placeholder-faint focus:border-ink focus:outline-none" />
         </div>
-      `;
-      track.innerHTML = buildSet(false) + buildSet(true);
+        <div>
+          <label for="waService" class="block text-xs font-medium text-muted mb-1.5">Kategori</label>
+          <select id="waService" name="waService"
+                  class="w-full border border-ruleSoft bg-white px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:outline-none">
+            <option value="Directing & Cinematography">Directing &amp; Cinematography</option>
+            <option value="Yearbook Films">Yearbook Films</option>
+            <option value="Documentary">Documentary</option>
+            <option value="Music Video">Music Video</option>
+            <option value="School Profile">School Profile</option>
+            <option value="Color Grading">Color Grading</option>
+          </select>
+        </div>
+        <div>
+          <label for="waNotes" class="block text-xs font-medium text-muted mb-1.5">Catatan Singkat</label>
+          <textarea id="waNotes" name="waNotes" rows="3" placeholder="Rencana jadwal atau konsep singkat..."
+                    class="w-full border border-ruleSoft bg-white px-3.5 py-2.5 text-sm text-ink placeholder-faint focus:border-ink focus:outline-none"></textarea>
+        </div>
+        <button type="submit"
+                class="w-full rounded-full bg-ink py-3 text-sm font-semibold text-paper transition-opacity hover:opacity-85 cursor-pointer">
+          Kirim via WhatsApp &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PORTFOLIO CONTROLLER                                                  -->
+  <!-- ===================================================================== -->
+  <script>
+    const SELECTED_PROJECTS = [
+      {
+        client: "SMAN 1 Jember",
+        title: "Yearbook Film — Elrich Creative",
+        category: "Yearbook Films",
+        subtitle: "Yearbook Film • 2026",
+        thumb: "assets/thumbnails/sman1jember.jpg",
+        fallbackThumb: "https://img.youtube.com/vi/62YhwMfOldw/sddefault.jpg",
+        hoverVideo: "assets/videos/hover-sman1jember.mp4",
+        videoUrl: "https://youtu.be/62YhwMfOldw",
+        role: "Director, DOP & Colorist",
+        colorist: "DaVinci Resolve Studio (DWG)"
+      },
+      {
+        client: "Goresan Arti",
+        title: "Short Documentary Film",
+        category: "Documentary",
+        subtitle: "Documentary Film • 2025",
+        thumb: "https://img.youtube.com/vi/DTY7KpLvY2U/maxresdefault.jpg",
+        fallbackThumb: "https://img.youtube.com/vi/DTY7KpLvY2U/hqdefault.jpg",
+        hoverVideo: "assets/videos/hover-goresan-arti.mp4",
+        videoUrl: "https://youtu.be/DTY7KpLvY2U",
+        role: "Director, DOP & Colorist",
+        colorist: "DaVinci Resolve Studio (DWG)"
+      },
+      {
+        client: "Neroos Official",
+        title: "Ku Ingin Dia (Official Music Video)",
+        category: "Music Video",
+        subtitle: "Official Music Video",
+        thumb: "https://img.youtube.com/vi/UOPs07mO9qk/maxresdefault.jpg",
+        fallbackThumb: "https://img.youtube.com/vi/UOPs07mO9qk/hqdefault.jpg",
+        hoverVideo: "assets/videos/hover-neroos.mp4",
+        videoUrl: "https://youtu.be/UOPs07mO9qk",
+        role: "Director, DOP & Colorist",
+        colorist: "DaVinci Resolve Studio (DWG)"
+      }
+    ];
+
+    const WHATSAPP_NUMBER = "6287863716539";
+    const IS_RESTRICTED_EMBED_ORIGIN =
+      window.location.protocol === "file:" ||
+      window.location.hostname === "127.0.0.1" ||
+      window.location.hostname === "[::1]";
+    const isTouchMode = () => window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
+    let visibleProjects = SELECTED_PROJECTS;
+    let currentModalIdx = 0;
+    let activeTouchCardIndex = null;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    // Render 4 baris kategori karya film
-    function renderFilmRows() {
-      const container = document.getElementById("filmsRowsContainer");
-      if (!container) return;
-      container.innerHTML = PORTFOLIO_CONFIG.categories.map((cat) => {
-        const animClass = cat.direction === "left" ? "marquee-left" : "marquee-right";
+    function extractYouTubeId(url) {
+      const match = (url || "").trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return match && match[1] ? match[1] : "";
+    }
 
-        const renderCardList = (items) => items.map((item) => {
-          const fallbackPoster = createPlaceholderPoster(cat.name, item.title);
-          return `
-          <article class="w-72 sm:w-80 shrink-0 rounded-2xl overflow-hidden bg-zinc-950 border border-white/20 shadow-lg hover:border-white/50 transition-all group/card">
-            <div class="relative aspect-video bg-black overflow-hidden">
-              <img src="${item.thumb}"
-                   onerror="this.onerror=null; this.src='${fallbackPoster}';"
-                   alt="${item.title}"
-                   class="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-105" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+    function stopAllCardPreviews() {
+      document.querySelectorAll(".project-card").forEach((card) => {
+        if (typeof card._stopPreview === "function") card._stopPreview();
+      });
+      activeTouchCardIndex = null;
+    }
 
-              <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2">
-                <div class="min-w-0">
-                  <p class="text-[10px] font-medium text-zinc-300 truncate">${item.role}</p>
-                  <h4 class="text-sm font-bold text-white truncate mt-0.5">${item.title}</h4>
-                </div>
-                <button type="button"
-                        data-drive-title="${item.title}"
-                        data-drive-role="${item.role}"
-                        data-drive-cat="${cat.name}"
-                        data-drive-url="${item.driveUrl}"
-                        data-drive-thumb="${item.thumb}"
-                        class="open-drive-card shrink-0 px-3 py-1.5 rounded-full bg-white text-zinc-950 text-[11px] font-semibold hover:bg-zinc-200 transition-colors">
-                  See Trailer
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-        }).join("");
+    // Crisp header rule on scroll
+    window.addEventListener("scroll", () => {
+      const h = document.getElementById("siteHeader");
+      h.classList.toggle("border-rule", window.scrollY > 20);
+      h.classList.toggle("border-transparent", window.scrollY <= 20);
+    }, { passive: true });
 
+    // Connected Swiss Grid Gallery: 3 Selected Works on Landing Page
+    function renderWorkGrid() {
+      const grid = document.getElementById("workGrid");
+      if (!grid) return;
+      visibleProjects = SELECTED_PROJECTS;
+
+      grid.innerHTML = visibleProjects.map((item, idx) => {
+        const ytId = !item.hoverVideo ? extractYouTubeId(item.videoUrl) : "";
+        const safeClient = escapeHtml(item.client);
+        const safeTitle = escapeHtml(item.title);
+        const safeCategory = escapeHtml(item.category);
+        const safeThumb = escapeHtml(item.thumb);
+        const safeFallback = escapeHtml(item.fallbackThumb);
+        const num = String(idx + 1).padStart(2, "0");
         return `
-          <div id="${cat.rowId}" class="space-y-3">
-            <div class="max-w-6xl mx-auto px-4 sm:px-8 flex items-center justify-between">
-              <h3 class="headline-serif text-3xl sm:text-4xl text-white">${cat.name}</h3>
-            </div>
+        <article
+          tabindex="0"
+          role="button"
+          data-visible-idx="${idx}"
+          data-yt-id="${ytId}"
+          aria-label="${safeClient} — ${safeTitle}"
+          class="project-card group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink"
+        >
+          <div class="relative aspect-video w-full overflow-hidden bg-cinema border-b-[1.5px] border-rule">
+            <img
+              src="${safeThumb}"
+              onerror="this.onerror=null; this.src='${safeFallback}';"
+              alt="${safeTitle}"
+              loading="lazy"
+              decoding="async"
+              class="poster-media h-full w-full object-cover"
+            />
+            ${item.hoverVideo ? `<video
+              class="hover-video-el pointer-events-none absolute inset-0 h-full w-full object-cover"
+              src="${escapeHtml(item.hoverVideo)}"
+              muted loop playsinline preload="metadata"
+            ></video>` : (ytId && !IS_RESTRICTED_EMBED_ORIGIN ? `<div class="hover-yt-layer pointer-events-none absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-500 bg-black"></div>` : '')}
+          </div>
 
-            <div class="marquee-wrapper relative py-1">
-              <div class="${animClass} gap-4 px-4">
-                <div class="flex items-center gap-4">
-                  ${renderCardList(cat.items)}
-                </div>
-                <div class="flex items-center gap-4" aria-hidden="true">
-                  ${renderCardList(cat.items)}
-                </div>
-              </div>
+          <div class="card-body flex-1 p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-medium card-meta-muted text-faint">
+              <span>${num}</span>
+              <span class="card-cat-label" data-default-label="${safeCategory}">${safeCategory}</span>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-sm sm:text-base font-semibold tracking-[-0.02em] truncate">${safeClient}</h3>
+              <p class="mt-0.5 text-xs sm:text-sm card-meta-muted text-muted truncate">${safeTitle}</p>
             </div>
           </div>
-        `;
+        </article>
+      `;
       }).join("");
+
+      bindCardInteractions();
     }
 
-    // Ekstraksi ID video Google Drive menjadi embed URL
-    function parseDriveEmbedUrl(url) {
-      if (!url) return null;
-      const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (match && match[1]) {
-        const fileId = match[1];
-        const isSamplePlaceholder = fileId.includes("DriveLink");
-        return {
-          fileId,
-          isSamplePlaceholder,
-          embedUrl: `https://drive.google.com/file/d/${fileId}/preview`
+    // Hover & Touch Preview Controller
+    function bindCardInteractions() {
+      document.querySelectorAll(".project-card").forEach((card) => {
+        const video = card.querySelector(".hover-video-el");
+        const ytLayer = card.querySelector(".hover-yt-layer");
+        const catLabel = card.querySelector(".card-cat-label");
+        const ytId = card.dataset.ytId || "";
+        const idx = Number(card.dataset.visibleIdx);
+        let ytTimer = null;
+        let ytFadeTimer = null;
+        let isPointerInside = false;
+
+        const startPreview = (fromTouch = false) => {
+          card.classList.add("is-previewing");
+          if (fromTouch && catLabel) catLabel.textContent = "Tonton Penuh ↗";
+          if (video) {
+            video.play().catch(() => {});
+          } else if (ytLayer && ytId && !IS_RESTRICTED_EMBED_ORIGIN && !ytLayer.querySelector("iframe")) {
+            clearTimeout(ytTimer);
+            ytTimer = setTimeout(() => {
+              if (!card.classList.contains("is-previewing") || ytLayer.querySelector("iframe")) return;
+              const iframe = document.createElement("iframe");
+              iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${ytId}&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&disablekb=1`;
+              iframe.title = "Video Preview";
+              iframe.referrerPolicy = "strict-origin-when-cross-origin";
+              iframe.allow = "autoplay; encrypted-media";
+              iframe.style.cssText = "position:absolute;top:50%;left:50%;width:300%;height:300%;border:0;transform:translate(-50%,-50%) scale(0.40);pointer-events:none;";
+              iframe.addEventListener("load", () => {
+                clearTimeout(ytFadeTimer);
+                ytFadeTimer = setTimeout(() => {
+                  if (iframe.isConnected && card.classList.contains("is-previewing")) {
+                    ytLayer.classList.remove("opacity-0");
+                    ytLayer.classList.add("opacity-100");
+                  }
+                }, 400);
+              });
+              ytLayer.appendChild(iframe);
+            }, 180);
+          }
         };
-      }
-      return null;
-    }
 
-    // Modal pemutar video Google Drive
-    function openDriveModal({ title, role, cat, url, thumb }) {
-      const modal = document.getElementById("driveModal");
-      const iframe = document.getElementById("driveIframe");
-      const fallbackView = document.getElementById("driveFallbackView");
+        const stopPreview = () => {
+          card.classList.remove("is-previewing");
+          if (catLabel && catLabel.dataset.defaultLabel) catLabel.textContent = catLabel.dataset.defaultLabel;
+          isPointerInside = false;
+          clearTimeout(ytTimer);
+          clearTimeout(ytFadeTimer);
+          if (video) {
+            video.pause();
+            try { video.currentTime = 0; } catch (_) {}
+          }
+          if (ytLayer) {
+            ytLayer.classList.remove("opacity-100");
+            ytLayer.classList.add("opacity-0");
+            ytLayer.innerHTML = "";
+          }
+        };
 
-      document.getElementById("modalCategoryBadge").textContent = cat;
-      document.getElementById("modalFilmTitle").textContent = title;
-      document.getElementById("modalFilmRole").textContent = role;
-      document.getElementById("modalDriveUrlText").textContent = url;
-      document.getElementById("modalFallbackTitle").textContent = title;
-      
-      const fallbackImg = document.getElementById("modalFallbackImg");
-      fallbackImg.onerror = function() {
-        this.src = createPlaceholderPoster(cat, title);
-      };
-      fallbackImg.src = thumb || createPlaceholderPoster(cat, title);
-      document.getElementById("modalExternalDriveLink").href = url;
+        card._stopPreview = stopPreview;
 
-      const parsed = parseDriveEmbedUrl(url);
-      if (parsed && !parsed.isSamplePlaceholder) {
-        iframe.src = parsed.embedUrl;
-        iframe.classList.remove("hidden");
-        fallbackView.classList.add("hidden");
-      } else {
-        iframe.src = "";
-        iframe.classList.add("hidden");
-        fallbackView.classList.remove("hidden");
-      }
+        card.addEventListener("mouseenter", () => {
+          if (isTouchMode()) return;
+          isPointerInside = true;
+          startPreview();
+        });
+        card.addEventListener("mouseleave", () => {
+          if (isTouchMode()) return;
+          stopPreview();
+        });
+        card.addEventListener("focusin", () => {
+          if (isTouchMode()) return;
+          startPreview();
+        });
+        card.addEventListener("focusout", () => {
+          if (!isPointerInside) stopPreview();
+        });
 
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
+        card.addEventListener("click", (e) => {
+          const hasPreview = Boolean(video || (ytLayer && ytId && !IS_RESTRICTED_EMBED_ORIGIN));
+          if (isTouchMode() && hasPreview && activeTouchCardIndex !== idx) {
+            e.preventDefault();
+            e.stopPropagation();
+            stopAllCardPreviews();
+            activeTouchCardIndex = idx;
+            startPreview(true);
+            return;
+          }
+          stopAllCardPreviews();
+          openProjectModal(idx);
+        });
 
-    function closeDriveModal() {
-      const modal = document.getElementById("driveModal");
-      const iframe = document.getElementById("driveIframe");
-      iframe.src = "";
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    // Event listeners
-    window.addEventListener("DOMContentLoaded", () => {
-      initHeroBackgroundLoop();
-      renderClientLogos();
-      renderFilmRows();
-
-      // Klik See Trailer
-      document.body.addEventListener("click", (e) => {
-        const trigger = e.target.closest(".open-drive-card");
-        if (trigger) {
-          openDriveModal({
-            title: trigger.getAttribute("data-drive-title"),
-            role: trigger.getAttribute("data-drive-role"),
-            cat: trigger.getAttribute("data-drive-cat"),
-            url: trigger.getAttribute("data-drive-url"),
-            thumb: trigger.getAttribute("data-drive-thumb")
-          });
-        }
-      });
-
-      // Tutup modal video
-      document.getElementById("closeDriveModalBtn").addEventListener("click", closeDriveModal);
-      document.getElementById("driveModal").addEventListener("click", (e) => {
-        if (e.target.id === "driveModal") closeDriveModal();
-      });
-
-      // Navbar aktif pill
-      const navLinks = document.querySelectorAll(".nav-pill");
-      navLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.forEach((l) => {
-            l.className = "nav-pill px-4 py-1 rounded-full text-xs font-medium text-zinc-600 hover:text-zinc-900 transition-all";
-          });
-          link.className = "nav-pill px-4 py-1 rounded-full text-xs font-semibold transition-all bg-white text-zinc-900 shadow-sm";
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            stopAllCardPreviews();
+            openProjectModal(idx);
+          }
         });
       });
+    }
 
-      // Direct WhatsApp Collaboration Launcher
-      document.getElementById("generateWaBtn").addEventListener("click", () => {
-        const clientType = document.getElementById("clientTypeSelect").value;
-        const category = document.getElementById("categorySelect").value;
-        const note = document.getElementById("projectNoteInput").value.trim() || "Ingin berdiskusi mengenai jadwal dan rate card.";
-        const msg = `Halo Mas Alfin, saya tertarik berkolaborasi sebagai *${clientType}* untuk kategori *${category}*. Detail: ${note}`;
-        const waUrl = `https://wa.me/6287863716539?text=${encodeURIComponent(msg)}`;
+    document.addEventListener("click", (e) => {
+      if (activeTouchCardIndex !== null && !e.target.closest(".project-card")) {
+        stopAllCardPreviews();
+      }
+    });
 
-        window.open(waUrl, "_blank");
+    // Video Resolver & Modal Controller
+    function resolveEmbedSource(item) {
+      const url = (item.videoUrl || "").trim();
+      const ytId = extractYouTubeId(url);
+      if (ytId) {
+        if (IS_RESTRICTED_EMBED_ORIGIN) {
+          return { type: "local-youtube", watchUrl: `https://www.youtube.com/watch?v=${ytId}` };
+        }
+        return {
+          type: "iframe",
+          src: `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`,
+          watchUrl: `https://www.youtube.com/watch?v=${ytId}`
+        };
+      }
+      return { type: "video", src: item.hoverVideo, watchUrl: "" };
+    }
+
+    function openProjectModal(idx) {
+      const total = visibleProjects.length;
+      if (!total) return;
+      currentModalIdx = (idx + total) % total;
+      const item = visibleProjects[currentModalIdx];
+
+      document.getElementById("modalCategoryPill").textContent = item.category;
+      document.getElementById("modalTitle").textContent = item.client;
+      document.getElementById("modalSubtitle").textContent = `${item.title} — ${item.subtitle}`;
+      document.getElementById("modalClient").textContent = item.client;
+      document.getElementById("modalRole").textContent = item.role;
+      document.getElementById("modalColorist").textContent = item.colorist;
+
+      const prevBtn = document.getElementById("prevProjectBtn");
+      const nextBtn = document.getElementById("nextProjectBtn");
+      const singleItem = total <= 1;
+      prevBtn.disabled = singleItem;
+      nextBtn.disabled = singleItem;
+      prevBtn.classList.toggle("opacity-35", singleItem);
+      prevBtn.classList.toggle("pointer-events-none", singleItem);
+      nextBtn.classList.toggle("opacity-35", singleItem);
+      nextBtn.classList.toggle("pointer-events-none", singleItem);
+
+      const waText = `Halo Alfin, saya melihat karya "${item.client} — ${item.title}" (${item.category}) di portofolio Anda dan ingin berdiskusi untuk proyek serupa.`;
+      document.getElementById("modalWaLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+      const iframeEl = document.getElementById("modalEmbedIframe");
+      const videoEl = document.getElementById("modalDirectVideo");
+      const fallbackEl = document.getElementById("modalLocalFallback");
+      const fallbackPoster = document.getElementById("modalFallbackPoster");
+      const externalLink = document.getElementById("modalExternalLink");
+      const source = resolveEmbedSource(item);
+
+      if (source.watchUrl) {
+        externalLink.href = source.watchUrl;
+        externalLink.innerHTML = '<span class="hidden sm:inline">Buka di </span>YouTube &nearr;';
+        externalLink.classList.remove("hidden");
+      } else {
+        externalLink.classList.add("hidden");
+      }
+
+      if (source.type === "iframe") {
+        videoEl.pause();
+        videoEl.removeAttribute("src");
+        videoEl.classList.add("hidden");
+        fallbackEl.classList.add("hidden");
+        fallbackEl.classList.remove("flex");
+        iframeEl.src = source.src;
+        iframeEl.classList.remove("hidden");
+      } else if (source.type === "local-youtube") {
+        iframeEl.src = "";
+        iframeEl.classList.add("hidden");
+        videoEl.pause();
+        videoEl.removeAttribute("src");
+        videoEl.classList.add("hidden");
+        fallbackPoster.onerror = function () { this.onerror = null; this.src = item.fallbackThumb; };
+        fallbackPoster.src = item.thumb;
+        fallbackPoster.alt = item.title;
+        fallbackEl.href = source.watchUrl;
+        fallbackEl.classList.remove("hidden");
+        fallbackEl.classList.add("flex");
+      } else {
+        iframeEl.src = "";
+        iframeEl.classList.add("hidden");
+        fallbackEl.classList.add("hidden");
+        fallbackEl.classList.remove("flex");
+        videoEl.src = source.src;
+        videoEl.classList.remove("hidden");
+        videoEl.play().catch(() => {});
+      }
+
+      const modal = document.getElementById("projectModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById("projectModal");
+      if (modal.classList.contains("hidden")) return;
+      document.getElementById("modalEmbedIframe").src = "";
+      const videoEl = document.getElementById("modalDirectVideo");
+      videoEl.pause();
+      videoEl.removeAttribute("src");
+      const fallbackEl = document.getElementById("modalLocalFallback");
+      fallbackEl.classList.add("hidden");
+      fallbackEl.classList.remove("flex");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+      stopAllCardPreviews();
+    }
+
+    document.getElementById("closeProjectModal").addEventListener("click", closeProjectModal);
+    document.getElementById("prevProjectBtn").addEventListener("click", () => {
+      if (visibleProjects.length > 1) openProjectModal(currentModalIdx - 1);
+    });
+    document.getElementById("nextProjectBtn").addEventListener("click", () => {
+      if (visibleProjects.length > 1) openProjectModal(currentModalIdx + 1);
+    });
+    document.getElementById("projectModal").addEventListener("click", (e) => {
+      if (e.target.id === "projectModal") closeProjectModal();
+    });
+
+    // Collab Modal
+    const collabModal = document.getElementById("collabModal");
+    function closeCollabModal() {
+      if (collabModal.classList.contains("hidden")) return;
+      collabModal.classList.add("hidden");
+      collabModal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+    document.querySelectorAll("[data-open-collab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        collabModal.classList.remove("hidden");
+        collabModal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+        document.getElementById("waName").focus();
       });
     });
+    document.getElementById("closeCollabBtn").addEventListener("click", closeCollabModal);
+    collabModal.addEventListener("click", (e) => {
+      if (e.target === collabModal) closeCollabModal();
+    });
+    document.getElementById("waBriefForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("waName").value.trim();
+      const service = document.getElementById("waService").value;
+      const notes = document.getElementById("waNotes").value.trim();
+      const msg = `Halo Alfin, saya ${name}.\nKategori: ${service}\nCatatan: ${notes || "-"}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      closeCollabModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const pModal = document.getElementById("projectModal");
+      if (!pModal.classList.contains("hidden")) {
+        if (e.key === "Escape") closeProjectModal();
+        else if (e.key === "ArrowLeft" && visibleProjects.length > 1) openProjectModal(currentModalIdx - 1);
+        else if (e.key === "ArrowRight" && visibleProjects.length > 1) openProjectModal(currentModalIdx + 1);
+      } else if (e.key === "Escape" && !collabModal.classList.contains("hidden")) {
+        closeCollabModal();
+      }
+    });
+
+    renderWorkGrid();
   </script>
 </body>
 </html>
